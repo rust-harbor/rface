@@ -20,9 +20,26 @@ An application takes the adapter for its stack. Widget cores, tokens, host, and 
 
 The adapter of a stack turns native signals and events into the core and writes the result back into that stack's view. HTML and HTMX use the same core through custom elements.
 
-A consumer can drive the core without a window: tests, tools, and an agent use the same state and ARIA contract as the live widgets.
+A consumer can drive the core without a window: tests and tools use the same state and ARIA contract as the live widgets.
 
-An agent can work in two ways. Alone, it reads and changes widget state through the headless core. Together with a person, it uses the same widgets on the live page: the person sees the same focus, values, and ARIA that the agent changes.
+An agent works with the same page as a person. It obtains the screen of the application, reads the widget tree through ARIA, and acts on those widgets: press, type, choose, open and close a dialog. The person can see the same focus, values, and ARIA that the agent changes. Direct application APIs stay with the application. The kit gives the agent the page.
+
+## Agent
+
+The kit supports these page cases:
+
+- Same actions as a person: the agent uses the same buttons, fields, and dialogs.
+- Test the human path: the agent repeats the actions a person would take and reads the resulting widget tree.
+- Watch the agent: a person sees each step on the live page.
+- Work together: the person tells the agent what to do; the agent acts on the open page.
+- Person confirms: the agent fills the screen, the person reviews and saves.
+- Take over the session: the person starts, the agent continues from the same screen and values.
+- Read and advise: the agent reads the page and explains it, without acting.
+- Replay a path: a person walks a flow once; the agent repeats the same widgets.
+- Person's agent or the site's agent: an outside agent uses the page ARIA; a site agent uses the same page contract.
+- Run without a window: the same human path runs headless, including in CI.
+
+When a heavy step goes through an application API, the agent still reads the page through this kit.
 
 ## How to use
 
@@ -47,7 +64,7 @@ HTML and HTMX are two different consumers. A plain HTML page takes `rface-web`. 
 
 The catalog already includes a simple `Table` and a form `Calendar` for picking a date. A large collection grid is `rface-grid-*`. A collection calendar is `rface-calendar-*`. A grid can stand without the collection calendar.
 
-Headless use is separate: take `rface-core` when the consumer needs widget rules without a UI framework. An agent without a screen uses this path. An agent that works beside a person uses the live adapter widgets, so the person sees the same interface.
+Headless use is separate: take `rface-core` when a test or a tool needs widget rules without a UI framework. An agent uses the live page widgets and their ARIA, so a person can see the same interface.
 
 Take `rface-icons` alone when the page needs only icons. Take `rface-data-model` alone when the consumer needs schema and rows without a UI.
 
