@@ -30,3 +30,6 @@ Thumbs.db
 # Local tooling
 graphify-out/
 .working/
+
+# Private owner plan. Not part of the public rface tree.
+.r-faceplan/

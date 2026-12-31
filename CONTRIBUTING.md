@@ -7,7 +7,7 @@ This file is the contributor guide for the `rface` repository. Product shape liv
 ## Before you start
 
 - Rust 1.88 or newer.
-- The repository is a Cargo workspace. Library crates use the `rface-*` prefix.
+- The repository is a Cargo workspace. Library crates live under `crates/` and use the `rface-*` prefix.
 - License of every contribution: MIT OR Apache-2.0.
 - Language of code, comments, crate READMEs, and pull request text: English.
 

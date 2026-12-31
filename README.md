@@ -70,6 +70,8 @@ Take `rface-icons` alone when the page needs only icons. Take `rface-data-model`
 
 ## Composition
 
+Library crates live under `crates/`. Galleries live under `examples/`.
+
 | Crate | Role |
 | --- | --- |
 | `rface-tokens` | CSS variables, themes, density |
@@ -146,3 +148,5 @@ MIT OR Apache-2.0. See [`LICENSE-MIT`](LICENSE-MIT) and [`LICENSE-APACHE`](LICEN
 ## Contributing
 
 Issues and review are welcome. The public API is not stable yet.
+
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before you open a pull request. Run the checks listed there before you commit.
