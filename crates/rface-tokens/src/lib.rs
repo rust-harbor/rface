@@ -18,19 +18,22 @@ mod tests {
 
     const BRIGHT_SOLIDS: [&str; 2] = ["amber", "yellow"];
 
+    /// Lightness shift of brand steps 9 and 10, as written in the CSS.
+    const BRAND_SHIFT: &str = " - min(c, 0.18) * 0.4 * max(0, cos((h - 170) * 1deg) - 0.0872))";
+
     #[test]
     fn primitive_css_declares_exactly_the_named_set() {
         let names = declared_names(PRIMITIVE_CSS);
         let expected = expected_names();
         assert_eq!(names, expected);
-        assert_eq!(names.len(), 170);
+        assert_eq!(names.len(), 171);
         assert!(!PRIMITIVE_CSS.contains("--wa-"));
         assert!(!PRIMITIVE_CSS.contains("--rface-color-"));
     }
 
     #[test]
     fn primitive_ramps_keep_hex_then_oklch() {
-        for ramp in RAMPS {
+        for ramp in fixed_ramps() {
             for step in 1..=12 {
                 let name = format!("--rface-palette-{ramp}-{step}");
                 assert_hex_then_oklch(PRIMITIVE_CSS, &name);
@@ -42,7 +45,7 @@ mod tests {
 
     #[test]
     fn primitive_hex_matches_oklch() {
-        for ramp in RAMPS {
+        for ramp in fixed_ramps() {
             for step in 1..=12 {
                 assert_hex_matches_oklch(&format!("--rface-palette-{ramp}-{step}"));
             }
@@ -131,9 +134,40 @@ mod tests {
         }
     }
 
+    #[test]
+    fn brand_ramp_is_readable_for_any_source() {
+        let backgrounds = ["white", "gray-1", "gray-2", "gray-3"]
+            .map(|name| hex_of(PRIMITIVE_CSS, &format!("--rface-palette-{name}")));
+        for hue in (0..360).step_by(5) {
+            for chroma in (0..=40).step_by(2) {
+                let source = (0.5, f64::from(chroma) / 100.0, f64::from(hue));
+                let step = |step| oklch_to_hex(brand_oklch(step, source));
+                let check = |label: &str, contrast: f64, least: f64| {
+                    assert!(contrast >= least, "{label} is {contrast} for {source:?}");
+                };
+                check("white on step 9", wcag("#ffffff", &step(9)), 4.5);
+                check("white on step 10", wcag("#ffffff", &step(10)), 4.5);
+                check("step 11 on step 2", wcag(&step(11), &step(2)), 4.5);
+                check("step 12 on step 2", wcag(&step(12), &step(2)), 4.5);
+                check("ring on brand-2", wcag(&step(9), &step(2)), 3.0);
+                for background in &backgrounds {
+                    check("ring on background", wcag(&step(9), background), 3.0);
+                }
+            }
+        }
+    }
+
+    /// Ramps with fixed values. The brand ramp is computed from its source.
+    fn fixed_ramps() -> impl Iterator<Item = &'static str> {
+        RAMPS.into_iter().filter(|ramp| *ramp != "brand")
+    }
+
     fn expected_names() -> Vec<String> {
         let mut names = Vec::new();
         for ramp in RAMPS {
+            if ramp == "brand" {
+                names.push("--rface-palette-brand-source".into());
+            }
             for step in 1..=12 {
                 names.push(format!("--rface-palette-{ramp}-{step}"));
             }
@@ -178,7 +212,52 @@ mod tests {
         assert!(oklch_at > hex_at, "{name} oklch must follow hex");
     }
 
+    /// Brand step for a source color, read from the formula in the CSS.
+    fn brand_oklch(step: u8, source: (f64, f64, f64)) -> (f64, f64, f64) {
+        let name = format!("--rface-palette-brand-{step}");
+        let needle = format!("{name}: oklch(from var(--rface-palette-brand-source) ");
+        let start = PRIMITIVE_CSS
+            .find(&needle)
+            .unwrap_or_else(|| panic!("{name} does not read the source"))
+            + needle.len();
+        let body = PRIMITIVE_CSS[start..].lines().next().unwrap();
+        let chroma = source.1.min(0.18);
+        let hue = source.2;
+
+        let (lightness, rest) = if let Some(body) = body.strip_prefix("calc(") {
+            let (base, rest) = body.split_once(BRAND_SHIFT).expect("brand shift");
+            let bend = ((hue - 170.0).to_radians().cos() - 0.0872).max(0.0);
+            (base.parse::<f64>().unwrap() - chroma * 0.4 * bend, rest)
+        } else {
+            let (base, rest) = body.split_once(' ').unwrap();
+            (base.parse().unwrap(), rest)
+        };
+        let ratio = match rest.trim() {
+            "min(c, 0.18) h);" => 1.0,
+            scaled => scaled
+                .strip_prefix("calc(min(c, 0.18) * ")
+                .and_then(|scaled| scaled.strip_suffix(") h);"))
+                .unwrap_or_else(|| panic!("{name} chroma: {scaled}"))
+                .parse()
+                .unwrap(),
+        };
+        (lightness, chroma * ratio, hue)
+    }
+
+    /// Step number of a brand ramp name.
+    fn brand_step(name: &str) -> Option<u8> {
+        name.strip_prefix("--rface-palette-brand-")?.parse().ok()
+    }
+
+    fn oklch_to_hex((lightness, chroma, hue): (f64, f64, f64)) -> String {
+        let [r, g, b] = oklch_to_srgb_u8(lightness, chroma, hue);
+        format!("#{r:02x}{g:02x}{b:02x}")
+    }
+
     fn hex_of(css: &str, name: &str) -> String {
+        if brand_step(name).is_some() {
+            return oklch_to_hex(oklch_of(css, name));
+        }
         let needle = format!("{name}: #");
         let start = css.find(&needle).unwrap_or_else(|| panic!("{name} hex")) + name.len() + 2;
         css[start..start + 7].to_string()
@@ -190,6 +269,9 @@ mod tests {
     }
 
     fn oklch_of(css: &str, name: &str) -> (f64, f64, f64) {
+        if let Some(step) = brand_step(name) {
+            return brand_oklch(step, oklch_of(css, "--rface-palette-brand-source"));
+        }
         let needle = format!("{name}: oklch(");
         let start = css.find(&needle).unwrap_or_else(|| panic!("{name} oklch")) + needle.len();
         let end = css[start..].find(')').unwrap() + start;

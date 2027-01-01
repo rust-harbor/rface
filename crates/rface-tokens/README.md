@@ -45,7 +45,21 @@ Ramps: `gray`, `brand`, `red`, `green`, `amber`, `blue`, `cyan`, `purple`, `oran
 
 Names: `--rface-palette-{ramp}-{step}`. Also `--rface-palette-white` and `--rface-palette-black`.
 
-Values are authored in OKLCH, with an sRGB hex fallback on the line above.
+Values are authored in OKLCH, with an sRGB hex value on the line above. The brand ramp is computed and has no hex.
+
+## Brand color
+
+Set one color on `:root`, after the token CSS. All 12 brand steps follow it:
+
+```css
+:root {
+  --rface-palette-brand-source: #7c3aed;
+}
+```
+
+The ramp takes hue and chroma from the source. Lightness belongs to rface, so text stays readable for any hue. The source color itself may not appear unchanged in the ramp: a light yellow gives a darker step 9.
+
+The brand ramp uses relative color syntax: Chrome 125, Firefox 128, Safari 18, or later.
 
 Most ramps take light text on step 9. Amber and yellow take dark text on step 9.
 
@@ -61,7 +75,7 @@ Eight steps, faint to dense:
 
 ## Variables
 
-170 primitive names. Semantic color, measure, and component tokens are not in this file yet.
+171 primitive names. Semantic color, measure, and component tokens are not in this file yet.
 
 ## Preview
 

@@ -27,31 +27,21 @@
   --rface-palette-gray-12: #262829;
   --rface-palette-gray-12: oklch(0.275 0.003 250);
 
-  /* brand */
-  --rface-palette-brand-1: #fbfdff;
-  --rface-palette-brand-1: oklch(0.992 0.004 255);
-  --rface-palette-brand-2: #eef5ff;
-  --rface-palette-brand-2: oklch(0.968 0.015 255);
-  --rface-palette-brand-3: #deecff;
-  --rface-palette-brand-3: oklch(0.938 0.030 255);
-  --rface-palette-brand-4: #cce2fe;
-  --rface-palette-brand-4: oklch(0.905 0.046 255);
-  --rface-palette-brand-5: #b8d6fe;
-  --rface-palette-brand-5: oklch(0.868 0.065 255);
-  --rface-palette-brand-6: #9dc7fe;
-  --rface-palette-brand-6: oklch(0.820 0.090 255);
-  --rface-palette-brand-7: #77b2fd;
-  --rface-palette-brand-7: oklch(0.755 0.125 255);
-  --rface-palette-brand-8: #4d99f7;
-  --rface-palette-brand-8: oklch(0.680 0.158 255);
-  --rface-palette-brand-9: #0e74dc;
-  --rface-palette-brand-9: oklch(0.565 0.180 255);
-  --rface-palette-brand-10: #0868c8;
-  --rface-palette-brand-10: oklch(0.525 0.169 255);
-  --rface-palette-brand-11: #134f93;
-  --rface-palette-brand-11: oklch(0.430 0.126 255);
-  --rface-palette-brand-12: #09274c;
-  --rface-palette-brand-12: oklch(0.275 0.076 255);
+  /* brand: set the source on :root, the ramp follows its hue and chroma.
+     Steps 9 and 10 darken green and cyan hues so white text stays readable. */
+  --rface-palette-brand-source: oklch(0.565 0.180 255);
+  --rface-palette-brand-1: oklch(from var(--rface-palette-brand-source) 0.992 calc(min(c, 0.18) * 0.0222) h);
+  --rface-palette-brand-2: oklch(from var(--rface-palette-brand-source) 0.968 calc(min(c, 0.18) * 0.0833) h);
+  --rface-palette-brand-3: oklch(from var(--rface-palette-brand-source) 0.938 calc(min(c, 0.18) * 0.1667) h);
+  --rface-palette-brand-4: oklch(from var(--rface-palette-brand-source) 0.905 calc(min(c, 0.18) * 0.2556) h);
+  --rface-palette-brand-5: oklch(from var(--rface-palette-brand-source) 0.868 calc(min(c, 0.18) * 0.3611) h);
+  --rface-palette-brand-6: oklch(from var(--rface-palette-brand-source) 0.820 calc(min(c, 0.18) * 0.5) h);
+  --rface-palette-brand-7: oklch(from var(--rface-palette-brand-source) 0.755 calc(min(c, 0.18) * 0.6944) h);
+  --rface-palette-brand-8: oklch(from var(--rface-palette-brand-source) 0.680 calc(min(c, 0.18) * 0.8778) h);
+  --rface-palette-brand-9: oklch(from var(--rface-palette-brand-source) calc(0.565 - min(c, 0.18) * 0.4 * max(0, cos((h - 170) * 1deg) - 0.0872)) min(c, 0.18) h);
+  --rface-palette-brand-10: oklch(from var(--rface-palette-brand-source) calc(0.525 - min(c, 0.18) * 0.4 * max(0, cos((h - 170) * 1deg) - 0.0872)) calc(min(c, 0.18) * 0.9389) h);
+  --rface-palette-brand-11: oklch(from var(--rface-palette-brand-source) 0.430 calc(min(c, 0.18) * 0.7) h);
+  --rface-palette-brand-12: oklch(from var(--rface-palette-brand-source) 0.275 calc(min(c, 0.18) * 0.4222) h);
 
   /* red */
   --rface-palette-red-1: #fffbfb;
