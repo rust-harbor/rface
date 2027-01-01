@@ -62,9 +62,9 @@
   /* amber */
   --rface-palette-amber-1: #fefcf9;
   --rface-palette-amber-2: #f9f3ec;
-  --rface-palette-amber-3: #f4e9da;
-  --rface-palette-amber-4: #efddc5;
-  --rface-palette-amber-5: #e8cfae;
+  --rface-palette-amber-3: #fde7c9;
+  --rface-palette-amber-4: #f7dbb6;
+  --rface-palette-amber-5: #eecea4;
   --rface-palette-amber-6: #debe93;
   --rface-palette-amber-7: #d0a870;
   --rface-palette-amber-8: #be8f4a;
@@ -90,9 +90,9 @@
   /* cyan */
   --rface-palette-cyan-1: #fafdfe;
   --rface-palette-cyan-2: #eef6f8;
-  --rface-palette-cyan-3: #ddeef1;
-  --rface-palette-cyan-4: #cae6eb;
-  --rface-palette-cyan-5: #b5dce3;
+  --rface-palette-cyan-3: #d0f2f8;
+  --rface-palette-cyan-4: #bde9f1;
+  --rface-palette-cyan-5: #addee7;
   --rface-palette-cyan-6: #9cced8;
   --rface-palette-cyan-7: #7abcc8;
   --rface-palette-cyan-8: #55a6b4;
@@ -247,9 +247,9 @@
     /* amber */
     --rface-palette-amber-1: oklch(0.992 0.005 75);
     --rface-palette-amber-2: oklch(0.968 0.012 75);
-    --rface-palette-amber-3: oklch(0.938 0.023 75);
-    --rface-palette-amber-4: oklch(0.905 0.038 75);
-    --rface-palette-amber-5: oklch(0.868 0.053 75);
+    --rface-palette-amber-3: oklch(0.938 0.046 75);
+    --rface-palette-amber-4: oklch(0.905 0.058 75);
+    --rface-palette-amber-5: oklch(0.868 0.066 75);
     --rface-palette-amber-6: oklch(0.820 0.068 75);
     --rface-palette-amber-7: oklch(0.755 0.087 75);
     --rface-palette-amber-8: oklch(0.680 0.103 75);
@@ -275,9 +275,9 @@
     /* cyan */
     --rface-palette-cyan-1: oklch(0.992 0.004 210);
     --rface-palette-cyan-2: oklch(0.968 0.009 210);
-    --rface-palette-cyan-3: oklch(0.938 0.019 210);
-    --rface-palette-cyan-4: oklch(0.905 0.030 210);
-    --rface-palette-cyan-5: oklch(0.868 0.042 210);
+    --rface-palette-cyan-3: oklch(0.938 0.036 210);
+    --rface-palette-cyan-4: oklch(0.905 0.046 210);
+    --rface-palette-cyan-5: oklch(0.868 0.052 210);
     --rface-palette-cyan-6: oklch(0.820 0.054 210);
     --rface-palette-cyan-7: oklch(0.755 0.069 210);
     --rface-palette-cyan-8: oklch(0.680 0.082 210);
@@ -361,23 +361,28 @@
   }
 }
 
-/* Brand from one color: set the source on :root, the ramp follows its hue and
-   chroma. Steps 9 and 10 darken hues from 90 to 255 (green, cyan) so white text
-   stays readable. No cos(): Firefox 150 rejects it on a color channel. */
-@supports (color: oklch(from red calc(l - min(c, 0.18) * max(0, h - 90)) c h)) {
-  :root {
-    --rface-palette-brand-source: oklch(0.565 0.180 255);
-    --rface-palette-brand-1: oklch(from var(--rface-palette-brand-source) 0.992 calc(min(c, 0.18) * 0.0222) h);
-    --rface-palette-brand-2: oklch(from var(--rface-palette-brand-source) 0.968 calc(min(c, 0.18) * 0.0833) h);
-    --rface-palette-brand-3: oklch(from var(--rface-palette-brand-source) 0.938 calc(min(c, 0.18) * 0.1667) h);
-    --rface-palette-brand-4: oklch(from var(--rface-palette-brand-source) 0.905 calc(min(c, 0.18) * 0.2556) h);
-    --rface-palette-brand-5: oklch(from var(--rface-palette-brand-source) 0.868 calc(min(c, 0.18) * 0.3611) h);
-    --rface-palette-brand-6: oklch(from var(--rface-palette-brand-source) 0.820 calc(min(c, 0.18) * 0.5) h);
-    --rface-palette-brand-7: oklch(from var(--rface-palette-brand-source) 0.755 calc(min(c, 0.18) * 0.6944) h);
-    --rface-palette-brand-8: oklch(from var(--rface-palette-brand-source) 0.680 calc(min(c, 0.18) * 0.8778) h);
-    --rface-palette-brand-9: oklch(from var(--rface-palette-brand-source) calc(0.565 - min(c, 0.18) * 0.00005 * max(0, (h - 90) * (255 - h))) min(c, 0.18) h);
-    --rface-palette-brand-10: oklch(from var(--rface-palette-brand-source) calc(0.525 - min(c, 0.18) * 0.00005 * max(0, (h - 90) * (255 - h))) calc(min(c, 0.18) * 0.9389) h);
-    --rface-palette-brand-11: oklch(from var(--rface-palette-brand-source) 0.430 calc(min(c, 0.18) * 0.7) h);
-    --rface-palette-brand-12: oklch(from var(--rface-palette-brand-source) 0.275 calc(min(c, 0.18) * 0.4222) h);
+/* Brand from one color: set --rface-palette-brand-source on :root, or on a block
+   with the class rface-scope, and the ramp follows its hue and chroma. These
+   rules only read the source, so the place of the client CSS does not matter.
+   Steps 9 and 10 darken hues from 90 to 255 (green, cyan) so white text stays
+   readable. The condition repeats steps 9 and 10: a browser that cannot read
+   them keeps the hex ramp. No cos(): Firefox 150 rejects it on a color channel. */
+@supports (color: oklch(from red calc(0.565 - min(c, 0.18) * 0.00005 * max(0, (h - 90) * (255 - h))) min(c, 0.18) h)) and
+  (color: oklch(from red calc(0.525 - min(c, 0.18) * 0.00005 * max(0, (h - 90) * (255 - h))) calc(min(c, 0.18) * 0.9389) h)) {
+  :root,
+  .rface-scope {
+    --rface-private-brand-source: var(--rface-palette-brand-source, oklch(0.565 0.180 255));
+    --rface-palette-brand-1: oklch(from var(--rface-private-brand-source) 0.992 calc(min(c, 0.18) * 0.0222) h);
+    --rface-palette-brand-2: oklch(from var(--rface-private-brand-source) 0.968 calc(min(c, 0.18) * 0.0833) h);
+    --rface-palette-brand-3: oklch(from var(--rface-private-brand-source) 0.938 calc(min(c, 0.18) * 0.1667) h);
+    --rface-palette-brand-4: oklch(from var(--rface-private-brand-source) 0.905 calc(min(c, 0.18) * 0.2556) h);
+    --rface-palette-brand-5: oklch(from var(--rface-private-brand-source) 0.868 calc(min(c, 0.18) * 0.3611) h);
+    --rface-palette-brand-6: oklch(from var(--rface-private-brand-source) 0.820 calc(min(c, 0.18) * 0.5) h);
+    --rface-palette-brand-7: oklch(from var(--rface-private-brand-source) 0.755 calc(min(c, 0.18) * 0.6944) h);
+    --rface-palette-brand-8: oklch(from var(--rface-private-brand-source) 0.680 calc(min(c, 0.18) * 0.8778) h);
+    --rface-palette-brand-9: oklch(from var(--rface-private-brand-source) calc(0.565 - min(c, 0.18) * 0.00005 * max(0, (h - 90) * (255 - h))) min(c, 0.18) h);
+    --rface-palette-brand-10: oklch(from var(--rface-private-brand-source) calc(0.525 - min(c, 0.18) * 0.00005 * max(0, (h - 90) * (255 - h))) calc(min(c, 0.18) * 0.9389) h);
+    --rface-palette-brand-11: oklch(from var(--rface-private-brand-source) 0.430 calc(min(c, 0.18) * 0.7) h);
+    --rface-palette-brand-12: oklch(from var(--rface-private-brand-source) 0.275 calc(min(c, 0.18) * 0.4222) h);
   }
 }

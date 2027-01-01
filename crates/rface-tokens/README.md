@@ -49,13 +49,29 @@ Values are authored in OKLCH. Each color also has an sRGB hex value for browsers
 
 ## Brand color
 
-Set one color on `:root`, after the token CSS. All 12 brand steps follow it:
+Set one color on `:root`. All 12 brand steps follow it. Your rule may stand before or after the token CSS:
 
 ```css
 :root {
   --rface-palette-brand-source: #7c3aed;
 }
 ```
+
+A block of the page can have its own brand. Give it the class `rface-scope` (`rface_tokens::SCOPE_CLASS`) and set the source on the same block:
+
+```css
+.acme {
+  --rface-palette-brand-source: #d33;
+}
+```
+
+```html
+<section class="rface-scope acme">…</section>
+```
+
+Without the class the block keeps the brand of the page. A scope inside a scope keeps the brand of its parent until it sets its own.
+
+To change any other name, put your rule after the token CSS.
 
 The ramp takes hue and chroma from the source. Lightness belongs to rface, so text stays readable for any hue. The source color itself may not appear unchanged in the ramp: a light yellow gives a darker step 9.
 
@@ -75,7 +91,7 @@ Eight steps, faint to dense:
 
 ## Variables
 
-171 primitive names. Semantic color, measure, and component tokens are not in this file yet.
+171 primitive names, with the brand source that you set. Names with `--rface-private-` are internal: do not read or set them. Semantic color, measure, and component tokens are not in this file yet.
 
 ## Preview
 

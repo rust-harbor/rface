@@ -5,6 +5,10 @@
 /// Concatenated token CSS built from `css/*.css`.
 pub const TOKENS_CSS: &str = include_str!(concat!(env!("OUT_DIR"), "/tokens.css"));
 
+/// Class of a block with its own brand color. Set `--rface-palette-brand-source`
+/// on the same block.
+pub const SCOPE_CLASS: &str = "rface-scope";
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -18,6 +22,11 @@ mod tests {
 
     const BRIGHT_SOLIDS: [&str; 2] = ["amber", "yellow"];
 
+    /// The color a client sets. The CSS reads it and never declares it.
+    const BRAND_SOURCE: &str = "--rface-palette-brand-source";
+    /// Holds the client color or the default one. Not a public name.
+    const PRIVATE_SOURCE: &str = "--rface-private-brand-source";
+
     /// Lightness shift of brand steps 9 and 10, as written in the CSS.
     const BRAND_SHIFT: &str = " - min(c, 0.18) * 0.00005 * max(0, (h - 90) * (255 - h)))";
 
@@ -25,10 +34,12 @@ mod tests {
     fn primitive_css_declares_exactly_the_named_set() {
         let mut names = declared_names(PRIMITIVE_CSS);
         let mut expected = expected_names();
+        expected.push(PRIVATE_SOURCE.into());
         names.sort();
         expected.sort();
         assert_eq!(names, expected);
-        assert_eq!(names.len(), 171);
+        // 170 declared public names and the brand source, which the client sets.
+        assert_eq!(expected_names().len() + 1, 171);
         assert!(!PRIMITIVE_CSS.contains("--wa-"));
         assert!(!PRIMITIVE_CSS.contains("--rface-color-"));
     }
@@ -43,6 +54,7 @@ mod tests {
         };
         assert!(modern.starts_with("(color: oklch(0 0 0)) {"));
         assert!(brand.starts_with("(color: oklch(from red calc("));
+        assert!(!PRIMITIVE_CSS.contains(":where(") && !PRIMITIVE_CSS.contains("@layer"));
 
         assert!(!fallback.contains(": oklch("));
         assert!(!modern.contains(": #") && !modern.contains("oklch(from"));
@@ -50,9 +62,7 @@ mod tests {
         // Firefox 150 rejects trigonometry on a color channel.
         assert!(!brand.contains(" cos("));
 
-        let source = "--rface-palette-brand-source";
         let mut names = declared_names(fallback);
-        names.push(source.into());
         names.sort();
         let mut expected = expected_names();
         expected.sort();
@@ -64,6 +74,32 @@ mod tests {
         for name in declared_names(brand) {
             assert!(name.contains("-brand-"), "{name} is in the wrong rule");
         }
+    }
+
+    /// A shorter sample in the condition would let in a browser that cannot read
+    /// the real formula, and the brand color would be empty there.
+    #[test]
+    fn brand_condition_repeats_the_real_formula() {
+        let brand = PRIMITIVE_CSS.split("\n@supports ").nth(2).unwrap();
+        let (condition, rule) = brand.split_once(" {\n").unwrap();
+        for step in [9, 10] {
+            let needle = format!("--rface-palette-brand-{step}: ");
+            let formula = rule.split_once(&needle).unwrap().1;
+            let formula = formula.split_once(';').unwrap().0;
+            let sample = formula.replace(&format!("var({PRIVATE_SOURCE})"), "red");
+            assert!(
+                condition.contains(&format!("(color: {sample})")),
+                "the condition does not hold step {step}"
+            );
+        }
+    }
+
+    #[test]
+    fn client_sets_the_brand_source() {
+        let brand = PRIMITIVE_CSS.split("\n@supports ").nth(2).unwrap();
+        assert!(!PRIMITIVE_CSS.contains(&format!("{BRAND_SOURCE}:")));
+        assert!(brand.contains(&format!(":root,\n  .{SCOPE_CLASS} {{")));
+        assert!(brand.contains(&format!("{PRIVATE_SOURCE}: var({BRAND_SOURCE}, oklch(")));
     }
 
     #[test]
@@ -136,6 +172,44 @@ mod tests {
         }
     }
 
+    /// Chips and alerts of different tones sit side by side on step 3.
+    #[test]
+    fn quiet_fills_differ_to_the_eye() {
+        let tones = ["gray", "brand", "red", "green", "cyan", "amber"];
+        for (index, left) in tones.iter().enumerate() {
+            for right in &tones[index + 1..] {
+                let lab = |ramp: &str| {
+                    let name = format!("--rface-palette-{ramp}-3");
+                    let (lightness, chroma, hue) = oklch_of(PRIMITIVE_CSS, &name);
+                    let hue = hue.to_radians();
+                    [lightness, chroma * hue.cos(), chroma * hue.sin()]
+                };
+                let distance = lab(left)
+                    .into_iter()
+                    .zip(lab(right))
+                    .map(|(a, b)| (a - b).powi(2))
+                    .sum::<f64>()
+                    .sqrt();
+                assert!(distance >= 0.025, "{left} and {right} differ by {distance}");
+            }
+        }
+    }
+
+    /// A fill more vivid than the next step would look like a solid fill.
+    #[test]
+    fn quiet_fill_chroma_grows_with_the_step() {
+        for ramp in RAMPS {
+            for step in 2..=5 {
+                let chroma =
+                    |step| oklch_lc(PRIMITIVE_CSS, &format!("--rface-palette-{ramp}-{step}")).1;
+                assert!(
+                    chroma(step) < chroma(step + 1),
+                    "{ramp} step {step} is not below the next step"
+                );
+            }
+        }
+    }
+
     #[test]
     fn tokens_css_is_built_from_css_sources() {
         assert!(TOKENS_CSS.starts_with("/* Generated from css/*.css. Do not edit. */"));
@@ -183,9 +257,6 @@ mod tests {
     fn expected_names() -> Vec<String> {
         let mut names = Vec::new();
         for ramp in RAMPS {
-            if ramp == "brand" {
-                names.push("--rface-palette-brand-source".into());
-            }
             for step in 1..=12 {
                 names.push(format!("--rface-palette-{ramp}-{step}"));
             }
@@ -221,7 +292,7 @@ mod tests {
     /// Brand step for a source color, read from the formula in the CSS.
     fn brand_oklch(step: u8, source: (f64, f64, f64)) -> (f64, f64, f64) {
         let name = format!("--rface-palette-brand-{step}");
-        let needle = format!("{name}: oklch(from var(--rface-palette-brand-source) ");
+        let needle = format!("{name}: oklch(from var({PRIVATE_SOURCE}) ");
         let start = PRIMITIVE_CSS
             .find(&needle)
             .unwrap_or_else(|| panic!("{name} does not read the source"))
@@ -273,10 +344,14 @@ mod tests {
 
     fn oklch_of(css: &str, name: &str) -> (f64, f64, f64) {
         if let Some(step) = brand_step(name) {
-            return brand_oklch(step, oklch_of(css, "--rface-palette-brand-source"));
+            let default = format!("{PRIVATE_SOURCE}: var({BRAND_SOURCE}, oklch(");
+            return brand_oklch(step, oklch_after(css, &default));
         }
-        let needle = format!("{name}: oklch(");
-        let start = css.find(&needle).unwrap_or_else(|| panic!("{name} oklch")) + needle.len();
+        oklch_after(css, &format!("{name}: oklch("))
+    }
+
+    fn oklch_after(css: &str, needle: &str) -> (f64, f64, f64) {
+        let start = css.find(needle).unwrap_or_else(|| panic!("no {needle}")) + needle.len();
         let end = css[start..].find(')').unwrap() + start;
         let mut parts = css[start..end].split_whitespace();
         let lightness = parts.next().unwrap().parse().unwrap();
