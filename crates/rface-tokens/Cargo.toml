@@ -7,5 +7,6 @@ license.workspace = true
 publish.workspace = true
 rust-version.workspace = true
 readme = "README.md"
+include = ["src/**", "css/**", "build.rs", "README.md", "Cargo.toml"]
 
 [dependencies]

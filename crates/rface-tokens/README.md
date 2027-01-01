@@ -1,7 +1,66 @@
 # rface-tokens
 
-Design tokens for rface: CSS variables, themes, and density.
+CSS variables for the rface look. Adapters read `var(--rface-…)`. They do not hardcode colors.
 
-This crate is the shared look layer. Adapters read token variables. They do not hardcode colors.
+Edit [`css/`](css/) only. Build concatenates those files into `TOKENS_CSS`. The compiled crate holds that string. Adapters read it from the crate.
 
-License: MIT OR Apache-2.0.
+The crate currently ships primitive color only.
+
+## Contract
+
+An adapter (`rface-leptos`, `rface-dioxus`, `rface-yew`, `rface-web`, and `rface-htmx`) reads token variables. Primitive palette names are raw color. Widget CSS does not read them. Semantic roles come in a later token file.
+
+Names use the `--rface-` prefix.
+
+## Include
+
+Rust adapters take the compiled string:
+
+```rust
+let css = rface_tokens::TOKENS_CSS;
+```
+
+Leptos, Dioxus, and Yew put that string in a `<style>` tag. HTML and HTMX write the same string to a `tokens.css` file next to the page, then link that file.
+
+## Primitive ramps
+
+Each hue has 12 steps. The same step number means the same job on every ramp.
+
+| Step | Job |
+| --- | --- |
+| 1 | app background |
+| 2 | subtle background |
+| 3 | element background |
+| 4 | hovered element background |
+| 5 | pressed or selected element background |
+| 6 | subtle border and separator |
+| 7 | element border and focus ring |
+| 8 | hovered element border |
+| 9 | solid fill |
+| 10 | hovered solid fill |
+| 11 | low-contrast text |
+| 12 | high-contrast text |
+
+Ramps: `gray`, `brand`, `red`, `green`, `amber`, `blue`, `cyan`, `purple`, `orange`, `pink`, `teal`, `yellow`.
+
+Names: `--rface-palette-{ramp}-{step}`. Also `--rface-palette-white` and `--rface-palette-black`.
+
+Values are authored in OKLCH, with an sRGB hex fallback on the line above.
+
+Most ramps take light text on step 9. Amber and yellow take dark text on step 9.
+
+## Primitive alpha
+
+Eight steps, faint to dense:
+
+- `--rface-alpha-black-1` … `--rface-alpha-black-8`
+- `--rface-alpha-white-1` … `--rface-alpha-white-8`
+- `--rface-alpha-gray-1` … `--rface-alpha-gray-8`
+
+## Variables
+
+170 primitive names. Semantic color, measure, and component tokens are not in this file yet.
+
+## Preview
+
+Open [`examples/tokens-preview/index.html`](../../examples/tokens-preview/index.html) to inspect the ramps and alpha scales.

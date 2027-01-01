@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>rface primitive tokens</title>
+    <link rel="stylesheet" href="../../crates/rface-tokens/css/primitive.css" />
+    <style>
+      :root {
+        color: #1b1d1f;
+        font: 14px/1.4 ui-sans-serif, system-ui, sans-serif;
+        background: #f4f5f6;
+      }
+
+      body {
+        margin: 0;
+        padding: 24px;
+      }
+
+      h1,
+      h2 {
+        margin: 0 0 12px;
+      }
+
+      h2 {
+        margin-top: 28px;
+      }
+
+      p {
+        margin: 0 0 20px;
+        max-width: 52rem;
+      }
+
+      .ramp,
+      .alpha,
+      .solids {
+        display: grid;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .ramp {
+        grid-template-columns: 5.5rem repeat(12, minmax(0, 1fr));
+        align-items: stretch;
+      }
+
+      .alpha,
+      .solids {
+        grid-template-columns: 5.5rem repeat(8, minmax(0, 1fr));
+      }
+
+      .solids {
+        grid-template-columns: 5.5rem repeat(2, 6rem);
+      }
+
+      .label {
+        display: flex;
+        align-items: center;
+        font-weight: 600;
+      }
+
+      .swatch {
+        min-height: 52px;
+        border: 1px solid rgb(0 0 0 / 0.12);
+        border-radius: 6px;
+        display: flex;
+        align-items: flex-end;
+        padding: 4px 6px;
+        font-size: 11px;
+      }
+
+      .alpha .swatch {
+        background-image:
+          linear-gradient(45deg, #d0d3d6 25%, transparent 25%),
+          linear-gradient(-45deg, #d0d3d6 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #d0d3d6 75%),
+          linear-gradient(-45deg, transparent 75%, #d0d3d6 75%);
+        background-size: 12px 12px;
+        background-position:
+          0 0,
+          0 6px,
+          6px -6px,
+          -6px 0;
+      }
+
+      .alpha .fill {
+        width: 100%;
+        min-height: 52px;
+        border-radius: 6px;
+        display: flex;
+        align-items: flex-end;
+        padding: 4px 6px;
+        box-sizing: border-box;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Primitive tokens</h1>
+    <p>
+      Local preview of <code>css/primitive.css</code>. Each ramp has 12 steps.
+      Step 9 is the solid fill. Amber and yellow step 9 keep dark text.
+    </p>
+
+    <h2>Ramps</h2>
+    <div id="ramps"></div>
+
+    <h2>White and black</h2>
+    <div class="solids">
+      <div class="label">solid</div>
+      <div class="swatch" style="background: var(--rface-palette-white)">white</div>
+      <div class="swatch" style="background: var(--rface-palette-black); color: white">black</div>
+    </div>
+
+    <h2>Alpha</h2>
+    <div id="alpha"></div>
+
+    <script>
+      const ramps = [
+        "gray",
+        "brand",
+        "red",
+        "green",
+        "amber",
+        "blue",
+        "cyan",
+        "purple",
+        "orange",
+        "pink",
+        "teal",
+        "yellow",
+      ];
+      const bright = new Set(["amber", "yellow"]);
+      const rampsRoot = document.getElementById("ramps");
+
+      for (const ramp of ramps) {
+        const row = document.createElement("div");
+        row.className = "ramp";
+        row.innerHTML = `<div class="label">${ramp}</div>`;
+        for (let step = 1; step <= 12; step += 1) {
+          const swatch = document.createElement("div");
+          swatch.className = "swatch";
+          swatch.style.background = `var(--rface-palette-${ramp}-${step})`;
+          const darkText = step <= 8 || (step === 9 && bright.has(ramp)) || (step === 10 && bright.has(ramp));
+          swatch.style.color = darkText ? "#1b1d1f" : "#ffffff";
+          swatch.textContent = String(step);
+          row.appendChild(swatch);
+        }
+        rampsRoot.appendChild(row);
+      }
+
+      const alphaRoot = document.getElementById("alpha");
+      for (const scale of ["black", "white", "gray"]) {
+        const row = document.createElement("div");
+        row.className = "alpha";
+        row.innerHTML = `<div class="label">${scale}</div>`;
+        for (let step = 1; step <= 8; step += 1) {
+          const swatch = document.createElement("div");
+          swatch.className = "swatch";
+          const fill = document.createElement("div");
+          fill.className = "fill";
+          fill.style.background = `var(--rface-alpha-${scale}-${step})`;
+          fill.textContent = String(step);
+          swatch.appendChild(fill);
+          row.appendChild(swatch);
+        }
+        alphaRoot.appendChild(row);
+      }
+    </script>
+  </body>
+</html>
