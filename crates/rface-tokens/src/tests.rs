@@ -1,6 +1,7 @@
 mod brand;
 mod color;
 mod css;
+mod semantic;
 
 use super::*;
 use brand::*;
@@ -346,6 +347,7 @@ fn focus_ring_is_visible_on_backgrounds() {
 fn tokens_css_is_built_from_css_sources() {
     assert!(TOKENS_CSS.starts_with("/* Generated from css/*.css. Do not edit. */"));
     assert!(TOKENS_CSS.contains(PRIMITIVE_CSS.trim()));
+    assert!(TOKENS_CSS.contains(include_str!("../css/semantic-color.css").trim()));
 }
 
 // ---------------------------------------------------------------- names

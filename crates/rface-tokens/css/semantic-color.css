@@ -1,0 +1,457 @@
+/* Semantic colors: what a color is for. Widgets, adapters, and agents read
+   these names. A comment holds the job, then after "on:" the fills the name is
+   checked on, then "core" for the names to learn first. Only the names that
+   read the brand ramp stand on .rface-scope, so a block with its own brand
+   changes them and keeps every other value of the page.
+
+   Fill groups. A comment writes "on: text" for the fills of the group "text".
+   text:  color-surface, color-surface-secondary, color-surface-tertiary,
+     color-surface-raised, color-surface-overlay, color-surface-quaternary,
+     color-surface-hover/color-surface,
+     color-surface-hover/color-surface-secondary,
+     color-surface-hover/color-surface-tertiary,
+     color-surface-hover/color-surface-raised,
+     color-surface-hover/color-surface-overlay,
+     color-surface-pressed/color-surface,
+     color-surface-pressed/color-surface-secondary,
+     color-surface-pressed/color-surface-tertiary,
+     color-surface-pressed/color-surface-raised,
+     color-surface-pressed/color-surface-overlay,
+     color-surface-pressed/color-surface-quaternary,
+     color-surface-focus/color-surface,
+     color-surface-focus/color-surface-secondary,
+     color-surface-focus/color-surface-tertiary,
+     color-surface-focus/color-surface-raised,
+     color-surface-focus/color-surface-overlay,
+     color-surface-focus/color-surface-quaternary,
+     color-surface-disabled-focus/color-surface,
+     color-surface-disabled-focus/color-surface-secondary,
+     color-surface-disabled-focus/color-surface-tertiary,
+     color-surface-disabled-focus/color-surface-raised,
+     color-surface-disabled-focus/color-surface-overlay,
+     color-surface-disabled-focus/color-surface-quaternary,
+     color-fill/color-surface, color-fill/color-surface-secondary,
+     color-fill/color-surface-tertiary, color-fill/color-surface-raised,
+     color-fill/color-surface-overlay, color-surface-translucent/color-surface,
+     color-surface-translucent/color-surface-secondary,
+     color-surface-translucent/color-surface-tertiary,
+     color-surface-translucent/color-surface-raised,
+     color-surface-translucent/color-surface-overlay,
+     color-surface-translucent/color-surface-quaternary,
+     color-surface-selected-inactive, color-surface-drop, color-surface-canvas,
+     sidebar-color-bg, color-surface-selected, color-surface-selected-hover,
+     color-surface-selected-focus, color-danger-muted, color-warning-muted,
+     color-success-muted
+   status-text:  color-surface, color-surface-secondary, color-surface-tertiary,
+     color-surface-raised, color-surface-overlay,
+     color-surface-hover/color-surface,
+     color-surface-hover/color-surface-secondary,
+     color-surface-hover/color-surface-tertiary,
+     color-surface-hover/color-surface-raised,
+     color-surface-hover/color-surface-overlay,
+     color-surface-pressed/color-surface,
+     color-surface-pressed/color-surface-secondary,
+     color-surface-pressed/color-surface-tertiary,
+     color-surface-pressed/color-surface-raised,
+     color-surface-pressed/color-surface-overlay,
+     color-surface-focus/color-surface,
+     color-surface-focus/color-surface-secondary,
+     color-surface-focus/color-surface-tertiary,
+     color-surface-focus/color-surface-raised,
+     color-surface-focus/color-surface-overlay,
+     color-surface-disabled-focus/color-surface,
+     color-surface-disabled-focus/color-surface-secondary,
+     color-surface-disabled-focus/color-surface-tertiary,
+     color-surface-disabled-focus/color-surface-raised,
+     color-surface-disabled-focus/color-surface-overlay,
+     color-fill/color-surface, color-fill/color-surface-secondary,
+     color-fill/color-surface-tertiary, color-fill/color-surface-raised,
+     color-fill/color-surface-overlay, color-surface-translucent/color-surface,
+     color-surface-translucent/color-surface-secondary,
+     color-surface-translucent/color-surface-tertiary,
+     color-surface-translucent/color-surface-raised,
+     color-surface-translucent/color-surface-overlay,
+     color-surface-selected-inactive, color-surface-drop, color-surface-canvas,
+     sidebar-color-bg, color-surface-selected, color-surface-selected-hover,
+     color-surface-selected-focus, color-danger-muted, color-warning-muted,
+     color-success-muted
+   subtle-text:  color-surface, color-surface-secondary, color-surface-tertiary,
+     color-surface-raised, color-surface-overlay, color-surface-canvas,
+     sidebar-color-bg, color-surface-hover/color-surface,
+     color-surface-hover/color-surface-secondary,
+     color-surface-hover/color-surface-tertiary,
+     color-surface-hover/color-surface-raised,
+     color-surface-hover/color-surface-overlay,
+     color-surface-translucent/color-surface,
+     color-surface-translucent/color-surface-secondary,
+     color-surface-translucent/color-surface-tertiary,
+     color-surface-translucent/color-surface-raised,
+     color-surface-translucent/color-surface-overlay, field-color-bg,
+     field-color-bg-hover, field-color-bg-focus, color-danger-muted,
+     color-warning-muted
+   icon:  color-surface, color-surface-secondary, color-surface-tertiary,
+     color-surface-raised, color-surface-overlay, color-surface-quaternary,
+     color-surface-hover/color-surface,
+     color-surface-hover/color-surface-secondary,
+     color-surface-hover/color-surface-tertiary,
+     color-surface-hover/color-surface-raised,
+     color-surface-hover/color-surface-overlay, color-surface-selected,
+     color-surface-selected-hover, color-surface-selected-focus,
+     color-surface-selected-inactive, color-surface-drop, color-surface-canvas,
+     sidebar-color-bg, color-surface-translucent/color-surface,
+     color-surface-translucent/color-surface-secondary,
+     color-surface-translucent/color-surface-tertiary,
+     color-surface-translucent/color-surface-raised,
+     color-surface-translucent/color-surface-overlay,
+     color-surface-translucent/color-surface-quaternary,
+     color-surface-selected-inactive, control-color-bg, control-color-bg-hover,
+     control-color-bg-pressed
+   focus-fills:  color-surface-focus/color-surface,
+     color-surface-focus/color-surface-secondary,
+     color-surface-focus/color-surface-tertiary,
+     color-surface-focus/color-surface-raised,
+     color-surface-focus/color-surface-overlay,
+     color-surface-focus/color-surface-quaternary
+   line:  color-surface, color-surface-secondary, color-surface-tertiary,
+     color-surface-raised, color-surface-overlay, color-surface-quaternary,
+     color-surface-canvas, sidebar-color-bg, color-surface-selected,
+     color-track, field-color-bg */
+:root {
+  --rface-color-surface: var(--rface-palette-gray-1);
+    /* page background. core */
+  --rface-color-surface-secondary: var(--rface-palette-gray-2);
+    /* second level, quiet area on the page: well, header. core */
+  --rface-color-surface-tertiary: var(--rface-palette-gray-3);
+    /* third level, nested in a secondary area */
+  --rface-color-surface-quaternary: var(--rface-palette-gray-4);
+    /* fourth level, nested in a tertiary area */
+  --rface-color-surface-canvas: var(--rface-palette-gray-3);
+    /* frame behind the app: studio, editor */
+  --rface-color-surface-raised: var(--rface-palette-white);
+    /* card above the page. core */
+  --rface-color-surface-overlay: var(--rface-palette-white);
+    /* floating panel: menu, popover, dialog. core */
+  --rface-color-surface-translucent: var(--rface-alpha-white-8);
+    /* floating panel that shows the page through */
+  --rface-color-surface-inverse: var(--rface-palette-gray-12);
+    /* inverse panel: tooltip */
+  --rface-color-surface-inverse-contrast: var(--rface-palette-gray-1);
+    /* text on the inverse panel. on: color-surface-inverse */
+  --rface-color-surface-inverse-link: var(--rface-palette-brand-6);
+    /* link or action on the inverse panel: Undo in a toast. on:
+       color-surface-inverse */
+  --rface-color-surface-hover: var(--rface-alpha-gray-1);
+    /* row or item under the pointer. core */
+  --rface-color-surface-pressed: var(--rface-alpha-gray-2);
+    /* row or item while pressed */
+  --rface-color-surface-focus: var(--rface-alpha-gray-2);
+    /* item that holds keyboard focus */
+  --rface-color-surface-focus-contrast: var(--rface-palette-gray-12);
+    /* text on the focused item. on: focus-fills */
+  --rface-color-surface-disabled-focus: var(--rface-alpha-gray-1);
+    /* disabled item that holds keyboard focus */
+  --rface-color-surface-selected: var(--rface-palette-brand-3);
+    /* selected row or item. core */
+  --rface-color-surface-selected-contrast: var(--rface-palette-brand-12);
+    /* text on the selected row or item. on: color-surface-selected,
+       color-surface-selected-hover, color-surface-selected-focus. core */
+  --rface-color-surface-selected-hover: var(--rface-palette-brand-4);
+    /* selected row or item under the pointer */
+  --rface-color-surface-selected-focus: var(--rface-palette-brand-4);
+    /* selected item that holds keyboard focus */
+  --rface-color-surface-selected-inactive: var(--rface-palette-gray-4);
+    /* selected row or item while focus is in another pane */
+  --rface-color-surface-drop: var(--rface-palette-brand-2);
+    /* place that accepts the dragged card, row, or file */
+  --rface-color-text: var(--rface-palette-gray-12);
+    /* primary text. on: text. core */
+  --rface-color-text-muted: var(--rface-palette-gray-11);
+    /* secondary text, help under a field. on: text. core */
+  --rface-color-text-subtle: var(--rface-palette-gray-10);
+    /* third text step: meta, timestamp. on: subtle-text */
+  --rface-color-text-placeholder: var(--rface-palette-gray-10);
+    /* placeholder in an empty field. on: subtle-text */
+  --rface-color-text-disabled: var(--rface-palette-gray-8);
+    /* disabled text and icon */
+  --rface-color-text-link: var(--rface-palette-brand-11);
+    /* link. on: text. core */
+  --rface-color-text-link-hover: var(--rface-palette-brand-12);
+    /* link under the pointer. on: text */
+  --rface-color-text-link-visited: var(--rface-palette-purple-11);
+    /* visited link. on: text */
+  --rface-color-text-brand: var(--rface-palette-brand-11);
+    /* brand text that is not a link: active tab. on: text */
+  --rface-color-text-danger: var(--rface-palette-red-11);
+    /* error text on a regular surface. on: status-text. core */
+  --rface-color-text-success: var(--rface-palette-green-11);
+    /* success text on a regular surface. on: status-text */
+  --rface-color-text-warning: var(--rface-palette-amber-11);
+    /* warning text on a regular surface. on: status-text */
+  --rface-color-text-info: var(--rface-palette-cyan-11);
+    /* info text on a regular surface. on: status-text */
+  --rface-color-icon: var(--rface-palette-gray-11); /* primary icon. on: icon */
+  --rface-color-icon-muted: var(--rface-palette-gray-9);
+    /* secondary icon. on: icon */
+  --rface-color-icon-brand: var(--rface-palette-brand-line);
+    /* brand icon on a regular surface. on: icon */
+  --rface-color-icon-danger: var(--rface-palette-red-9);
+    /* danger icon on a regular surface. on: icon */
+  --rface-color-icon-success: var(--rface-palette-green-9);
+    /* success icon on a regular surface. on: icon */
+  --rface-color-icon-warning: var(--rface-palette-amber-11);
+    /* warning icon on a regular surface. on: icon */
+  --rface-color-icon-info: var(--rface-palette-cyan-9);
+    /* info icon on a regular surface. on: icon */
+  --rface-color-border: var(--rface-palette-gray-6);
+    /* default outline: card, panel. core */
+  --rface-color-border-strong: var(--rface-palette-gray-7);
+    /* strong outline: splitter */
+  --rface-color-border-muted: var(--rface-palette-gray-5);
+    /* quiet outline, nested card */
+  --rface-color-border-hover: var(--rface-palette-gray-8);
+    /* outline of an interactive card under the pointer */
+  --rface-color-border-selected: var(--rface-palette-brand-line);
+    /* outline of a selected card or item. on: line */
+  --rface-color-separator: var(--rface-palette-gray-6); /* divider line */
+  --rface-color-separator-muted: var(--rface-palette-gray-5);
+    /* divider inside a divided block */
+  --rface-color-neutral: var(--rface-palette-gray-9);
+    /* neutral solid fill: button, badge. on: color-surface,
+       color-surface-raised, color-surface-secondary, color-track. core */
+  --rface-color-brand: var(--rface-palette-brand-9);
+    /* brand solid fill: button, badge. core */
+  --rface-color-danger: var(--rface-palette-red-9);
+    /* danger solid fill: button, badge. on: color-surface,
+       color-surface-raised, color-surface-secondary, color-track. core */
+  --rface-color-success: var(--rface-palette-green-9);
+    /* success solid fill: button, badge. on: color-surface,
+       color-surface-raised, color-surface-secondary, color-track. core */
+  --rface-color-info: var(--rface-palette-cyan-9);
+    /* info solid fill: button, badge. on: color-surface, color-surface-raised,
+       color-surface-secondary, color-track. core */
+  --rface-color-warning: var(--rface-palette-amber-9);
+    /* warning solid fill: button, badge. core */
+  --rface-color-neutral-contrast: var(--rface-palette-white);
+    /* neutral text on the solid fill. on: color-neutral, color-neutral-hover,
+       color-neutral-pressed. core */
+  --rface-color-brand-contrast: var(--rface-palette-brand-contrast);
+    /* brand text on the solid fill. on: color-brand, color-brand-hover,
+       color-brand-pressed. core */
+  --rface-color-danger-contrast: var(--rface-palette-white);
+    /* danger text on the solid fill. on: color-danger, color-danger-hover,
+       color-danger-pressed. core */
+  --rface-color-success-contrast: var(--rface-palette-white);
+    /* success text on the solid fill. on: color-success, color-success-hover,
+       color-success-pressed. core */
+  --rface-color-info-contrast: var(--rface-palette-white);
+    /* info text on the solid fill. on: color-info, color-info-hover,
+       color-info-pressed. core */
+  --rface-color-warning-contrast: var(--rface-palette-black);
+    /* warning text on the solid fill. on: color-warning, color-warning-hover,
+       color-warning-pressed. core */
+  --rface-color-neutral-hover: var(--rface-palette-gray-10);
+    /* neutral solid fill under the pointer */
+  --rface-color-brand-hover: var(--rface-palette-brand-10);
+    /* brand solid fill under the pointer */
+  --rface-color-danger-hover: var(--rface-palette-red-10);
+    /* danger solid fill under the pointer */
+  --rface-color-success-hover: var(--rface-palette-green-10);
+    /* success solid fill under the pointer */
+  --rface-color-info-hover: var(--rface-palette-cyan-10);
+    /* info solid fill under the pointer */
+  --rface-color-warning-hover: var(--rface-palette-amber-10);
+    /* warning solid fill under the pointer */
+  --rface-color-neutral-pressed: var(--rface-palette-gray-11);
+    /* neutral solid fill while pressed */
+  --rface-color-brand-pressed: var(--rface-palette-brand-pressed);
+    /* brand solid fill while pressed */
+  --rface-color-danger-pressed: var(--rface-palette-red-11);
+    /* danger solid fill while pressed */
+  --rface-color-success-pressed: var(--rface-palette-green-11);
+    /* success solid fill while pressed */
+  --rface-color-info-pressed: var(--rface-palette-cyan-11);
+    /* info solid fill while pressed */
+  --rface-color-warning-pressed: var(--rface-palette-amber-8);
+    /* warning solid fill while pressed */
+  --rface-color-neutral-muted: var(--rface-palette-gray-3);
+    /* neutral quiet fill: chip, alert, error well */
+  --rface-color-brand-muted: var(--rface-palette-brand-3);
+    /* brand quiet fill: chip, alert, error well */
+  --rface-color-danger-muted: var(--rface-palette-red-3);
+    /* danger quiet fill: chip, alert, error well */
+  --rface-color-success-muted: var(--rface-palette-green-3);
+    /* success quiet fill: chip, alert, error well */
+  --rface-color-info-muted: var(--rface-palette-cyan-3);
+    /* info quiet fill: chip, alert, error well */
+  --rface-color-warning-muted: var(--rface-palette-amber-3);
+    /* warning quiet fill: chip, alert, error well */
+  --rface-color-neutral-muted-contrast: var(--rface-palette-gray-11);
+    /* neutral text on the quiet fill. on: color-neutral-muted,
+       color-neutral-muted-hover, color-neutral-muted-pressed */
+  --rface-color-brand-muted-contrast: var(--rface-palette-brand-11);
+    /* brand text on the quiet fill. on: color-brand-muted,
+       color-brand-muted-hover, color-brand-muted-pressed */
+  --rface-color-danger-muted-contrast: var(--rface-palette-red-11);
+    /* danger text on the quiet fill. on: color-danger-muted,
+       color-danger-muted-hover, color-danger-muted-pressed */
+  --rface-color-success-muted-contrast: var(--rface-palette-green-11);
+    /* success text on the quiet fill. on: color-success-muted,
+       color-success-muted-hover, color-success-muted-pressed */
+  --rface-color-info-muted-contrast: var(--rface-palette-cyan-11);
+    /* info text on the quiet fill. on: color-info-muted,
+       color-info-muted-hover, color-info-muted-pressed */
+  --rface-color-warning-muted-contrast: var(--rface-palette-amber-12);
+    /* warning text on the quiet fill. on: color-warning-muted,
+       color-warning-muted-hover, color-warning-muted-pressed */
+  --rface-color-neutral-muted-hover: var(--rface-palette-gray-4);
+    /* neutral quiet fill under the pointer */
+  --rface-color-brand-muted-hover: var(--rface-palette-brand-4);
+    /* brand quiet fill under the pointer */
+  --rface-color-danger-muted-hover: var(--rface-palette-red-4);
+    /* danger quiet fill under the pointer */
+  --rface-color-success-muted-hover: var(--rface-palette-green-4);
+    /* success quiet fill under the pointer */
+  --rface-color-info-muted-hover: var(--rface-palette-cyan-4);
+    /* info quiet fill under the pointer */
+  --rface-color-warning-muted-hover: var(--rface-palette-amber-4);
+    /* warning quiet fill under the pointer */
+  --rface-color-neutral-muted-pressed: var(--rface-palette-gray-5);
+    /* neutral quiet fill while pressed */
+  --rface-color-brand-muted-pressed: var(--rface-palette-brand-5);
+    /* brand quiet fill while pressed */
+  --rface-color-danger-muted-pressed: var(--rface-palette-red-5);
+    /* danger quiet fill while pressed */
+  --rface-color-success-muted-pressed: var(--rface-palette-green-5);
+    /* success quiet fill while pressed */
+  --rface-color-info-muted-pressed: var(--rface-palette-cyan-5);
+    /* info quiet fill while pressed */
+  --rface-color-warning-muted-pressed: var(--rface-palette-amber-5);
+    /* warning quiet fill while pressed */
+  --rface-color-neutral-border: var(--rface-palette-gray-9);
+    /* neutral colored outline: outline button, alert, field with an error. on:
+       line, color-neutral-muted, color-neutral-muted-hover,
+       color-neutral-muted-pressed */
+  --rface-color-brand-border: var(--rface-palette-brand-line);
+    /* brand colored outline: outline button, alert, field with an error. on:
+       line, color-brand-muted, color-brand-muted-hover,
+       color-brand-muted-pressed */
+  --rface-color-danger-border: var(--rface-palette-red-9);
+    /* danger colored outline: outline button, alert, field with an error. on:
+       line, color-danger-muted, color-danger-muted-hover,
+       color-danger-muted-pressed */
+  --rface-color-success-border: var(--rface-palette-green-9);
+    /* success colored outline: outline button, alert, field with an error. on:
+       line, color-success-muted, color-success-muted-hover,
+       color-success-muted-pressed */
+  --rface-color-info-border: var(--rface-palette-cyan-9);
+    /* info colored outline: outline button, alert, field with an error. on:
+       line, color-info-muted, color-info-muted-hover, color-info-muted-pressed
+       */
+  --rface-color-warning-border: var(--rface-palette-amber-11);
+    /* warning colored outline: outline button, alert, field with an error. on:
+       line, color-warning-muted, color-warning-muted-hover,
+       color-warning-muted-pressed */
+  --rface-color-selection: var(--rface-palette-brand-5);
+    /* text selected by the user */
+  --rface-color-selection-contrast: var(--rface-palette-brand-12);
+    /* text on the selection. on: color-selection */
+  --rface-color-highlight: var(--rface-palette-yellow-5);
+    /* search or find hit */
+  --rface-color-highlight-contrast: var(--rface-palette-yellow-12);
+    /* text on the search hit. on: color-highlight, color-highlight-current */
+  --rface-color-highlight-current: var(--rface-palette-orange-7);
+    /* the search hit the user is on */
+  --rface-color-skeleton: var(--rface-alpha-gray-2); /* loading placeholder */
+  --rface-color-skeleton-shimmer: var(--rface-alpha-white-6);
+    /* moving light on the placeholder */
+  --rface-color-overlay: var(--rface-alpha-black-6);
+    /* scrim behind a dialog or drawer */
+  --rface-color-overlay-strong: var(--rface-alpha-black-8);
+    /* scrim behind a lightbox or a second dialog */
+  --rface-color-overlay-inline: var(--rface-alpha-black-3);
+    /* dim over one region of the page */
+  --rface-color-fill: var(--rface-alpha-gray-2);
+    /* translucent inset: tabs track */
+  --rface-color-fill-hover: var(--rface-alpha-gray-3);
+    /* translucent inset under the pointer */
+  --rface-color-track: var(--rface-palette-gray-5);
+    /* empty part of a slider, progress, or switched-off switch */
+  --rface-color-static-light: var(--rface-palette-white);
+    /* light color that ignores the theme: button over a photo, QR background */
+  --rface-color-static-dark: var(--rface-palette-black);
+    /* dark color that ignores the theme: text over a light photo, QR
+       module. on: color-static-light */
+  --rface-control-color-bg: var(--rface-palette-gray-3); /* fill */
+  --rface-control-color-bg-hover: var(--rface-palette-gray-4);
+    /* fill under the pointer */
+  --rface-control-color-bg-pressed: var(--rface-palette-gray-5);
+    /* fill while pressed */
+  --rface-control-color-bg-disabled: var(--rface-palette-gray-2);
+    /* fill of a disabled control or field */
+  --rface-control-color-fg: var(--rface-palette-gray-12);
+    /* text. on: control-color-bg, control-color-bg-hover,
+       control-color-bg-pressed */
+  --rface-control-color-border: var(--rface-palette-gray-7); /* border */
+  --rface-control-color-border-hover: var(--rface-palette-gray-8);
+    /* border under the pointer */
+  --rface-control-color-border-disabled: var(--rface-palette-gray-5);
+    /* border of a disabled control or field */
+  --rface-field-color-bg: var(--rface-palette-white); /* fill */
+  --rface-field-color-bg-hover: var(--rface-palette-gray-2);
+    /* fill under the pointer */
+  --rface-field-color-bg-focus: var(--rface-palette-white);
+    /* fill while the user types */
+  --rface-field-color-border: var(--rface-palette-gray-9);
+    /* border. on: line */
+  --rface-field-color-border-hover: var(--rface-palette-gray-11);
+    /* border under the pointer. on: line */
+  --rface-focus-ring-color: var(--rface-palette-brand-line);
+    /* focus ring around any widget. on: line. core */
+  --rface-focus-ring-color-inset: var(--rface-palette-white);
+    /* second ring inside a filled control */
+  --rface-focus-ring-color-inverse: var(--rface-palette-brand-7);
+    /* focus ring on the inverse panel. on: color-surface-inverse */
+  --rface-scrollbar-thumb: var(--rface-palette-gray-9);
+    /* scrollbar thumb. on: scrollbar-track */
+  --rface-scrollbar-thumb-focus: var(--rface-palette-gray-11);
+    /* scrollbar thumb under the pointer or while dragged. on:
+       scrollbar-track */
+  --rface-scrollbar-track: var(--rface-palette-gray-3); /* scrollbar track */
+  --rface-sidebar-color-bg: var(--rface-palette-gray-2); /* sidebar fill */
+  --rface-sidebar-color-fg: var(--rface-palette-gray-11);
+    /* sidebar text. on: sidebar-color-bg */
+  --rface-sidebar-color-border: var(--rface-palette-gray-6); /* sidebar edge */
+  --rface-sidebar-color-bg-selected: var(--rface-palette-brand-3);
+    /* current sidebar item */
+  --rface-sidebar-color-fg-selected: var(--rface-palette-brand-11);
+    /* text on the current sidebar item. on: sidebar-color-bg-selected */
+}
+
+.rface-scope {
+  --rface-color-surface-inverse-link: var(--rface-palette-brand-6);
+  --rface-color-surface-selected: var(--rface-palette-brand-3);
+  --rface-color-surface-selected-contrast: var(--rface-palette-brand-12);
+  --rface-color-surface-selected-hover: var(--rface-palette-brand-4);
+  --rface-color-surface-selected-focus: var(--rface-palette-brand-4);
+  --rface-color-surface-drop: var(--rface-palette-brand-2);
+  --rface-color-text-link: var(--rface-palette-brand-11);
+  --rface-color-text-link-hover: var(--rface-palette-brand-12);
+  --rface-color-text-brand: var(--rface-palette-brand-11);
+  --rface-color-icon-brand: var(--rface-palette-brand-line);
+  --rface-color-border-selected: var(--rface-palette-brand-line);
+  --rface-color-brand: var(--rface-palette-brand-9);
+  --rface-color-brand-contrast: var(--rface-palette-brand-contrast);
+  --rface-color-brand-hover: var(--rface-palette-brand-10);
+  --rface-color-brand-pressed: var(--rface-palette-brand-pressed);
+  --rface-color-brand-muted: var(--rface-palette-brand-3);
+  --rface-color-brand-muted-contrast: var(--rface-palette-brand-11);
+  --rface-color-brand-muted-hover: var(--rface-palette-brand-4);
+  --rface-color-brand-muted-pressed: var(--rface-palette-brand-5);
+  --rface-color-brand-border: var(--rface-palette-brand-line);
+  --rface-color-selection: var(--rface-palette-brand-5);
+  --rface-color-selection-contrast: var(--rface-palette-brand-12);
+  --rface-focus-ring-color: var(--rface-palette-brand-line);
+  --rface-focus-ring-color-inverse: var(--rface-palette-brand-7);
+  --rface-sidebar-color-bg-selected: var(--rface-palette-brand-3);
+  --rface-sidebar-color-fg-selected: var(--rface-palette-brand-11);
+}

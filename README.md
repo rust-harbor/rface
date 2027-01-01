@@ -6,7 +6,7 @@ The repository is open. Crates are not published on crates.io yet.
 
 ## Status
 
-The kit is at its start. Ready today: primitive colors in `rface-tokens`, with a preview in `examples/tokens-preview`. `rface-core` is an empty crate so far.
+The kit is at its start. Ready today: primitive and semantic colors in `rface-tokens`, with a preview in `examples/tokens-preview`. `rface-core` is an empty crate so far.
 
 Everything else on this page describes the planned kit: adapters, widgets, heavy views, data crates, and galleries are not written yet.
 

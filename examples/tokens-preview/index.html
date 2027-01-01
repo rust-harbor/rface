@@ -3,8 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>rface primitive tokens</title>
+    <title>rface tokens</title>
     <link rel="stylesheet" href="../../crates/rface-tokens/css/primitive.css" />
+    <link rel="stylesheet" href="../../crates/rface-tokens/css/semantic-color.css" />
     <style>
       :root {
         color: #1b1d1f;
@@ -133,13 +134,160 @@
         padding: 4px 6px;
         box-sizing: border-box;
       }
+
+      .screen {
+        display: grid;
+        gap: 16px;
+        max-width: 52rem;
+        padding: 20px;
+        border-radius: 12px;
+        background: var(--rface-color-surface);
+        color: var(--rface-color-text);
+        border: 1px solid var(--rface-color-border);
+      }
+
+      .screen .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .btn {
+        padding: 8px 14px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        font: inherit;
+      }
+
+      .btn.brand { background: var(--rface-color-brand); color: var(--rface-color-brand-contrast); }
+      .btn.neutral { background: var(--rface-color-neutral); color: var(--rface-color-neutral-contrast); }
+      .btn.danger { background: var(--rface-color-danger); color: var(--rface-color-danger-contrast); }
+      .btn.outline { border-color: var(--rface-color-brand-border); color: var(--rface-color-text-brand); }
+      .btn.quiet { background: var(--rface-control-color-bg); color: var(--rface-control-color-fg); border-color: var(--rface-control-color-border); }
+
+      .chip {
+        padding: 2px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+      }
+
+      .chip.success { background: var(--rface-color-success-muted); color: var(--rface-color-success-muted-contrast); }
+      .chip.warning { background: var(--rface-color-warning-muted); color: var(--rface-color-warning-muted-contrast); }
+      .chip.info { background: var(--rface-color-info-muted); color: var(--rface-color-info-muted-contrast); }
+
+      .field {
+        display: grid;
+        gap: 4px;
+        max-width: 20rem;
+      }
+
+      .field input {
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--rface-field-color-border);
+        background: var(--rface-field-color-bg);
+        color: var(--rface-color-text);
+        font: inherit;
+      }
+
+      .field.invalid input { border-color: var(--rface-color-danger-border); background: var(--rface-color-danger-muted); }
+      .field small { color: var(--rface-color-text-danger); }
+      .field .help { color: var(--rface-color-text-muted); }
+
+      .list {
+        display: grid;
+        max-width: 20rem;
+        border: 1px solid var(--rface-color-border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .list div { padding: 8px 12px; }
+      .list .hover { background: var(--rface-color-surface-hover); }
+      .list .selected { background: var(--rface-color-surface-selected); color: var(--rface-color-surface-selected-contrast); }
+
+      .alert {
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--rface-color-warning-border);
+        background: var(--rface-color-warning-muted);
+        color: var(--rface-color-warning-muted-contrast);
+      }
+
+      .marks {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+
+      .check {
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        border: 2px solid var(--rface-color-brand-border);
+        background: var(--rface-color-brand);
+        color: var(--rface-color-brand-contrast);
+        text-align: center;
+        line-height: 18px;
+        font-weight: 700;
+      }
+
+      .switch {
+        position: relative;
+        width: 44px;
+        height: 24px;
+        border-radius: 12px;
+        box-sizing: border-box;
+        border: 2px solid var(--rface-color-brand-border);
+        background: var(--rface-color-brand);
+      }
+
+      .switch::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--rface-color-brand-contrast);
+      }
+
+      .switch.off { border-color: var(--rface-field-color-border); background: var(--rface-color-track); }
+      .switch.off::after { right: auto; left: 2px; background: var(--rface-color-static-light); }
+
+      .progress {
+        width: 180px;
+        height: 8px;
+        border-radius: 4px;
+        background: var(--rface-color-track);
+      }
+
+      .progress i {
+        display: block;
+        width: 60%;
+        height: 100%;
+        border-radius: 4px;
+        background: var(--rface-color-brand-border);
+      }
+
+      .tab {
+        padding: 6px 10px;
+        border-bottom: 3px solid var(--rface-color-brand-border);
+        color: var(--rface-color-text-brand);
+      }
+
+      .subtle { color: var(--rface-color-text-subtle); }
+      .link { color: var(--rface-color-text-link); }
     </style>
   </head>
   <body>
-    <h1>Primitive tokens</h1>
+    <h1>Tokens</h1>
     <p>
-      Local preview of <code>css/primitive.css</code>. Each ramp has 12 steps.
-      Step 9 is the solid fill. Amber and yellow step 9 keep dark text.
+      Local preview of <code>css/primitive.css</code> and
+      <code>css/semantic-color.css</code>. Each ramp has 12 steps. Step 9 is the
+      solid fill. Amber and yellow step 9 keep dark text.
     </p>
 
     <h2>Ramps</h2>
@@ -162,6 +310,54 @@
       <span class="solid">Button</span>
       <span class="quiet">Chip</span>
       <span class="outline">Outline</span>
+    </div>
+
+    <h2>Semantic colors</h2>
+    <p>
+      A small screen built from <code>css/semantic-color.css</code> only. The page brand picker above changes it.
+      Thin marks take the brand line, so a light brand stays visible.
+    </p>
+    <div class="screen">
+      <div class="row">
+        <span class="btn brand">Save</span>
+        <span class="btn neutral">Neutral</span>
+        <span class="btn danger">Delete</span>
+        <span class="btn outline">Outline</span>
+        <span class="btn quiet">Cancel</span>
+      </div>
+      <div class="row">
+        <span class="chip success">Saved</span>
+        <span class="chip warning">Check the date</span>
+        <span class="chip info">New version</span>
+        <a class="link" href="#">A link</a>
+        <span class="subtle">Updated 2 minutes ago</span>
+      </div>
+      <div class="row">
+        <label class="field">
+          Email
+          <input value="name@example.com" readonly />
+          <span class="help">We never share it.</span>
+        </label>
+        <label class="field invalid">
+          Amount
+          <input value="-4" readonly />
+          <small>Enter a positive amount.</small>
+        </label>
+        <div class="list">
+          <div>Inbox</div>
+          <div class="hover">Drafts</div>
+          <div class="selected">Sent</div>
+          <div>Archive</div>
+        </div>
+      </div>
+      <div class="alert">The date is in the past. Check it before you save.</div>
+      <div class="marks">
+        <span class="check">✓</span>
+        <span class="switch"></span>
+        <span class="switch off"></span>
+        <span class="progress"><i></i></span>
+        <span class="tab">Overview</span>
+      </div>
     </div>
 
     <h2>White and black</h2>
