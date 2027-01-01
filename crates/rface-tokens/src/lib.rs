@@ -25,5 +25,11 @@ include!(concat!(env!("OUT_DIR"), "/semantic_colors.rs"));
 /// on the same block.
 pub const SCOPE_CLASS: &str = "rface-scope";
 
+/// Class that forces the light theme on the root or on a block.
+pub const THEME_LIGHT_CLASS: &str = "rface-theme-light";
+
+/// Class that forces the dark theme on the root or on a block.
+pub const THEME_DARK_CLASS: &str = "rface-theme-dark";
+
 #[cfg(test)]
 mod tests;

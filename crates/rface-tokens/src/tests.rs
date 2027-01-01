@@ -348,6 +348,28 @@ fn tokens_css_is_built_from_css_sources() {
     assert!(TOKENS_CSS.starts_with("/* Generated from css/*.css. Do not edit. */"));
     assert!(TOKENS_CSS.contains(PRIMITIVE_CSS.trim()));
     assert!(TOKENS_CSS.contains(include_str!("../css/semantic-color.css").trim()));
+    assert!(TOKENS_CSS.contains(include_str!("../css/theme.css").trim()));
+}
+
+#[test]
+fn theme_css_switches_color_scheme_only_inside_supports() {
+    let css = include_str!("../css/theme.css");
+    let (outside, inside) = css
+        .split_once("@supports (color: light-dark(oklch(0 0 0), oklch(1 0 0))) {")
+        .expect("theme switch uses the same light-dark() condition as the dark values");
+    assert!(
+        !outside.contains("color-scheme"),
+        "color-scheme stays inside @supports"
+    );
+    assert!(inside.contains(":root {\n    color-scheme: light dark;\n  }"));
+    assert!(inside.contains(&format!(
+        ".{THEME_LIGHT_CLASS} {{\n    color-scheme: light;\n  }}"
+    )));
+    assert!(inside.contains(&format!(
+        ".{THEME_DARK_CLASS} {{\n    color-scheme: dark;\n  }}"
+    )));
+    assert!(!css.contains("--rface-"), "theme.css sets no token");
+    assert!(!css.contains("high-contrast"));
 }
 
 // ---------------------------------------------------------------- names

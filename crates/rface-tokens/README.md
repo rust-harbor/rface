@@ -4,13 +4,23 @@ CSS variables for the rface look. Adapters read `var(--rface-…)`. They do not 
 
 Edit [`css/`](css/) only. Build concatenates those files into `TOKENS_CSS`. The compiled crate holds that string. Adapters read it from the crate.
 
-The crate ships primitive color and semantic color.
+The crate ships primitive color, semantic color, and the light and dark theme switch.
 
 ## Contract
 
 An adapter (`rface-leptos`, `rface-dioxus`, `rface-yew`, `rface-web`, and `rface-htmx`) reads token variables. Primitive palette names are raw color. Widget CSS does not read them. Semantic roles are in `css/semantic-color.css`.
 
 Names use the `--rface-` prefix.
+
+## Theme
+
+The page follows the system theme. Class `rface-theme-light` (`rface_tokens::THEME_LIGHT_CLASS`) or `rface-theme-dark` (`rface_tokens::THEME_DARK_CLASS`) on the root or on a block forces that theme for the block. The class only sets `color-scheme`. Color values stay in the other files.
+
+The switch sits inside `@supports` with `light-dark()` of two `oklch()` colors. A browser that cannot read that stays light as a whole.
+
+```html
+<html class="rface-theme-dark">
+```
 
 ## Include
 

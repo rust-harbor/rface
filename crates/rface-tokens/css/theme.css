@@ -1,0 +1,17 @@
+/* Theme: light and dark. The class only switches the used scheme.
+   Colors stay in the other files. A browser that cannot read light-dark()
+   of two OKLCH colors keeps the light page as a whole. */
+
+@supports (color: light-dark(oklch(0 0 0), oklch(1 0 0))) {
+  :root {
+    color-scheme: light dark;
+  }
+
+  .rface-theme-light {
+    color-scheme: light;
+  }
+
+  .rface-theme-dark {
+    color-scheme: dark;
+  }
+}
