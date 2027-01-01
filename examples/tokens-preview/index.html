@@ -44,8 +44,7 @@
         align-items: stretch;
       }
 
-      .alpha,
-      .solids {
+      .alpha {
         grid-template-columns: 5.5rem repeat(8, minmax(0, 1fr));
       }
 
@@ -57,6 +56,48 @@
         display: flex;
         align-items: center;
         font-weight: 600;
+      }
+
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .brand label {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        width: 8rem;
+      }
+
+      .brand span {
+        padding: 8px 16px;
+        border-radius: 8px;
+      }
+
+      .brand .solid {
+        background: var(--rface-palette-brand-9);
+        color: var(--rface-palette-brand-contrast);
+      }
+
+      .brand .solid:hover {
+        background: var(--rface-palette-brand-10);
+      }
+
+      .brand .solid:active {
+        background: var(--rface-palette-brand-pressed);
+      }
+
+      .brand .outline {
+        border: 1px solid var(--rface-palette-brand-line);
+        color: var(--rface-palette-brand-11);
+      }
+
+      .brand .quiet {
+        background: var(--rface-palette-brand-3);
+        color: var(--rface-palette-brand-11);
       }
 
       .swatch {
@@ -104,6 +145,25 @@
     <h2>Ramps</h2>
     <div id="ramps"></div>
 
+    <h2>Brand color</h2>
+    <p>
+      One color sets the brand ramp of the page. The button takes it unchanged,
+      and its text turns black or white. A block with the class
+      <code>rface-scope</code> takes its own.
+    </p>
+    <div class="brand">
+      <label>Page <input type="color" id="page-brand" value="#0e74dc" /></label>
+      <span class="solid">Button</span>
+      <span class="quiet">Chip</span>
+      <span class="outline">Outline</span>
+    </div>
+    <div class="brand rface-scope" id="block">
+      <label>Block <input type="color" id="block-brand" value="#f97316" /></label>
+      <span class="solid">Button</span>
+      <span class="quiet">Chip</span>
+      <span class="outline">Outline</span>
+    </div>
+
     <h2>White and black</h2>
     <div class="solids">
       <div class="label">solid</div>
@@ -142,10 +202,19 @@
           swatch.style.background = `var(--rface-palette-${ramp}-${step})`;
           const darkText = step <= 8 || (step === 9 && bright.has(ramp)) || (step === 10 && bright.has(ramp));
           swatch.style.color = darkText ? "#1b1d1f" : "#ffffff";
+          if (ramp === "brand" && (step === 9 || step === 10)) swatch.style.color = "var(--rface-palette-brand-contrast)";
           swatch.textContent = String(step);
           row.appendChild(swatch);
         }
         rampsRoot.appendChild(row);
+      }
+
+      const brandTargets = { "page-brand": document.documentElement, "block-brand": document.getElementById("block") };
+      for (const [id, target] of Object.entries(brandTargets)) {
+        const input = document.getElementById(id);
+        const apply = () => target.style.setProperty("--rface-palette-brand-source", input.value);
+        input.addEventListener("input", apply);
+        if (id === "block-brand") apply();
       }
 
       const alphaRoot = document.getElementById("alpha");

@@ -4,6 +4,12 @@ Family of Rust crates for frontend UI and its collection backend.
 
 The repository is open. Crates are not published on crates.io yet.
 
+## Status
+
+The kit is at its start. Ready today: primitive colors in `rface-tokens`, with a preview in `examples/tokens-preview`. `rface-core` is an empty crate so far.
+
+Everything else on this page describes the planned kit: adapters, widgets, heavy views, data crates, and galleries are not written yet.
+
 ## Stack
 
 - Leptos
@@ -62,7 +68,7 @@ Take the outer crate of the task. Cores, tokens, host, styles, and `*-core` crat
 
 HTML and HTMX are two different consumers. A plain HTML page takes `rface-web`. A page that swaps fragments with HTMX takes `rface-htmx`. HTML and HTMX share the `*-web` crates for heavy views.
 
-The catalog already includes a simple `Table` and a form `Calendar` for picking a date. A large collection grid is `rface-grid-*`. A collection calendar is `rface-calendar-*`. A grid can stand without the collection calendar.
+The widget catalog has a simple `Table` and a form `Calendar` for picking a date. A large collection grid is `rface-grid-*`. A collection calendar is `rface-calendar-*`. A grid can stand without the collection calendar.
 
 Headless use is separate: take `rface-core` when a test or a tool needs widget rules without a UI framework. An agent uses the live page widgets and their ARIA, so a person can see the same interface.
 
@@ -130,10 +136,11 @@ HTML and HTMX share the `*-web` crates. A separate `*-htmx` crate is only `rface
 
 ## Examples
 
-Galleries live in this repository under `examples/`. They are workspace members, not library crates, and they are not published to crates.io.
+Galleries live in this repository under `examples/`. Rust galleries are workspace members, not library crates, and they are not published to crates.io.
 
 | Example | Shows |
 | --- | --- |
+| `examples/tokens-preview` | token colors, a static page |
 | `examples/leptos-gallery` | widgets in Leptos |
 | `examples/dioxus-gallery` | widgets in Dioxus |
 | `examples/yew-gallery` | widgets in Yew |

@@ -4,9 +4,9 @@
    when the browser cannot read it, so newer syntax sits inside @supports. */
 :root {
   /* gray */
-  --rface-palette-gray-1: #fcfcfd;
+  --rface-palette-gray-1: #fcfcfc;
   --rface-palette-gray-2: #f4f4f5;
-  --rface-palette-gray-3: #eaeaeb;
+  --rface-palette-gray-3: #e9eaec;
   --rface-palette-gray-4: #dee0e1;
   --rface-palette-gray-5: #d2d4d6;
   --rface-palette-gray-6: #c2c4c7;
@@ -15,21 +15,24 @@
   --rface-palette-gray-9: #717579;
   --rface-palette-gray-10: #66696d;
   --rface-palette-gray-11: #4d5053;
-  --rface-palette-gray-12: #262829;
+  --rface-palette-gray-12: #272829;
 
   /* brand */
   --rface-palette-brand-1: #fbfdff;
   --rface-palette-brand-2: #eef5ff;
-  --rface-palette-brand-3: #deecff;
-  --rface-palette-brand-4: #cce2fe;
-  --rface-palette-brand-5: #b8d6fe;
+  --rface-palette-brand-3: #ddecff;
+  --rface-palette-brand-4: #cce2ff;
+  --rface-palette-brand-5: #b7d6fe;
   --rface-palette-brand-6: #9dc7fe;
   --rface-palette-brand-7: #77b2fd;
-  --rface-palette-brand-8: #4d99f7;
+  --rface-palette-brand-8: #4e9af7;
   --rface-palette-brand-9: #0e74dc;
-  --rface-palette-brand-10: #0868c8;
+  --rface-palette-brand-10: #0c68c7;
   --rface-palette-brand-11: #134f93;
   --rface-palette-brand-12: #09274c;
+  --rface-palette-brand-pressed: #064e98;
+  --rface-palette-brand-contrast: #ffffff;
+  --rface-palette-brand-line: #0e74dc;
 
   /* red */
   --rface-palette-red-1: #fffbfb;
@@ -55,7 +58,7 @@
   --rface-palette-green-7: #7ec380;
   --rface-palette-green-8: #5aaf5f;
   --rface-palette-green-9: #1a872b;
-  --rface-palette-green-10: #137a24;
+  --rface-palette-green-10: #137925;
   --rface-palette-green-11: #1e5f25;
   --rface-palette-green-12: #0e3011;
 
@@ -67,25 +70,25 @@
   --rface-palette-amber-5: #eecea4;
   --rface-palette-amber-6: #debe93;
   --rface-palette-amber-7: #d0a870;
-  --rface-palette-amber-8: #be8f4a;
-  --rface-palette-amber-9: #fec675;
+  --rface-palette-amber-8: #bd8f4a;
+  --rface-palette-amber-9: #fec676;
   --rface-palette-amber-10: #ebb76c;
-  --rface-palette-amber-11: #7f5c28;
-  --rface-palette-amber-12: #422f14;
+  --rface-palette-amber-11: #7e5c28;
+  --rface-palette-amber-12: #412f14;
 
   /* blue */
   --rface-palette-blue-1: #fafdff;
-  --rface-palette-blue-2: #edf6fc;
+  --rface-palette-blue-2: #eef6fc;
   --rface-palette-blue-3: #dcedfa;
   --rface-palette-blue-4: #c9e4f8;
   --rface-palette-blue-5: #b3d9f5;
-  --rface-palette-blue-6: #99cbef;
-  --rface-palette-blue-7: #77b8e4;
-  --rface-palette-blue-8: #52a1d5;
-  --rface-palette-blue-9: #097bb4;
-  --rface-palette-blue-10: #076fa3;
-  --rface-palette-blue-11: #16557b;
-  --rface-palette-blue-12: #0a2b3f;
+  --rface-palette-blue-6: #9acbef;
+  --rface-palette-blue-7: #78b8e4;
+  --rface-palette-blue-8: #51a1d5;
+  --rface-palette-blue-9: #087bb4;
+  --rface-palette-blue-10: #066fa3;
+  --rface-palette-blue-11: #16557a;
+  --rface-palette-blue-12: #0b2b3e;
 
   /* cyan */
   --rface-palette-cyan-1: #fafdfe;
@@ -93,12 +96,12 @@
   --rface-palette-cyan-3: #d0f2f8;
   --rface-palette-cyan-4: #bde9f1;
   --rface-palette-cyan-5: #addee7;
-  --rface-palette-cyan-6: #9cced8;
+  --rface-palette-cyan-6: #9cced7;
   --rface-palette-cyan-7: #7abcc8;
   --rface-palette-cyan-8: #55a6b4;
-  --rface-palette-cyan-9: #0a8090;
-  --rface-palette-cyan-10: #087381;
-  --rface-palette-cyan-11: #185964;
+  --rface-palette-cyan-9: #0b808f;
+  --rface-palette-cyan-10: #067381;
+  --rface-palette-cyan-11: #185963;
   --rface-palette-cyan-12: #0b2d32;
 
   /* purple */
@@ -106,10 +109,10 @@
   --rface-palette-purple-2: #f7f2ff;
   --rface-palette-purple-3: #f0e5ff;
   --rface-palette-purple-4: #e8d7fe;
-  --rface-palette-purple-5: #e0c7fe;
+  --rface-palette-purple-5: #dfc7fe;
   --rface-palette-purple-6: #d4b3fb;
   --rface-palette-purple-7: #c399f3;
-  --rface-palette-purple-8: #af7ce6;
+  --rface-palette-purple-8: #af7ce5;
   --rface-palette-purple-9: #9457ce;
   --rface-palette-purple-10: #864ebc;
   --rface-palette-purple-11: #603a86;
@@ -121,12 +124,12 @@
   --rface-palette-orange-3: #fce5d9;
   --rface-palette-orange-4: #fbd7c4;
   --rface-palette-orange-5: #f9c8ad;
-  --rface-palette-orange-6: #f3b492;
-  --rface-palette-orange-7: #e89a6e;
+  --rface-palette-orange-6: #f2b492;
+  --rface-palette-orange-7: #e89a6f;
   --rface-palette-orange-8: #d87e48;
-  --rface-palette-orange-9: #bc5808;
-  --rface-palette-orange-10: #aa5007;
-  --rface-palette-orange-11: #7c3b0f;
+  --rface-palette-orange-9: #bc5809;
+  --rface-palette-orange-10: #aa4f06;
+  --rface-palette-orange-11: #7b3b0f;
   --rface-palette-orange-12: #3f1d07;
 
   /* pink */
@@ -137,39 +140,39 @@
   --rface-palette-pink-5: #febedb;
   --rface-palette-pink-6: #f8a8ce;
   --rface-palette-pink-7: #ee8bbb;
-  --rface-palette-pink-8: #de6aa6;
+  --rface-palette-pink-8: #de6ba6;
   --rface-palette-pink-9: #c5438b;
   --rface-palette-pink-10: #b33b7e;
   --rface-palette-pink-11: #7f2c59;
-  --rface-palette-pink-12: #41152d;
+  --rface-palette-pink-12: #42152d;
 
   /* teal */
   --rface-palette-teal-1: #fafdfc;
   --rface-palette-teal-2: #eef7f5;
-  --rface-palette-teal-3: #ddefeb;
+  --rface-palette-teal-3: #deefeb;
   --rface-palette-teal-4: #cbe7e0;
-  --rface-palette-teal-5: #b6ded5;
+  --rface-palette-teal-5: #b5ded5;
   --rface-palette-teal-6: #9dd1c5;
   --rface-palette-teal-7: #7bbfb1;
   --rface-palette-teal-8: #56aa9a;
   --rface-palette-teal-9: #0a8272;
-  --rface-palette-teal-10: #087567;
+  --rface-palette-teal-10: #077567;
   --rface-palette-teal-11: #195c51;
   --rface-palette-teal-12: #0c2e28;
 
   /* yellow */
   --rface-palette-yellow-1: #fdfdf7;
-  --rface-palette-yellow-2: #f7f5e8;
+  --rface-palette-yellow-2: #f7f5e7;
   --rface-palette-yellow-3: #f0ecd1;
   --rface-palette-yellow-4: #e8e1b7;
   --rface-palette-yellow-5: #dfd599;
   --rface-palette-yellow-6: #d3c676;
   --rface-palette-yellow-7: #c3b143;
-  --rface-palette-yellow-8: #ad990e;
-  --rface-palette-yellow-9: #ecd218;
-  --rface-palette-yellow-10: #dac216;
+  --rface-palette-yellow-8: #ad990c;
+  --rface-palette-yellow-9: #ecd219;
+  --rface-palette-yellow-10: #dac215;
   --rface-palette-yellow-11: #716406;
-  --rface-palette-yellow-12: #3b3301;
+  --rface-palette-yellow-12: #3b3302;
 
   --rface-palette-white: #ffffff;
   --rface-palette-black: #000000;
@@ -190,14 +193,14 @@
   --rface-alpha-white-6: rgb(255 255 255 / 0.48);
   --rface-alpha-white-7: rgb(255 255 255 / 0.64);
   --rface-alpha-white-8: rgb(255 255 255 / 0.80);
-  --rface-alpha-gray-1: rgb(38 40 41 / 0.05);
-  --rface-alpha-gray-2: rgb(38 40 41 / 0.10);
-  --rface-alpha-gray-3: rgb(38 40 41 / 0.16);
-  --rface-alpha-gray-4: rgb(38 40 41 / 0.24);
-  --rface-alpha-gray-5: rgb(38 40 41 / 0.36);
-  --rface-alpha-gray-6: rgb(38 40 41 / 0.48);
-  --rface-alpha-gray-7: rgb(38 40 41 / 0.64);
-  --rface-alpha-gray-8: rgb(38 40 41 / 0.80);
+  --rface-alpha-gray-1: rgb(39 40 41 / 0.05);
+  --rface-alpha-gray-2: rgb(39 40 41 / 0.10);
+  --rface-alpha-gray-3: rgb(39 40 41 / 0.16);
+  --rface-alpha-gray-4: rgb(39 40 41 / 0.24);
+  --rface-alpha-gray-5: rgb(39 40 41 / 0.36);
+  --rface-alpha-gray-6: rgb(39 40 41 / 0.48);
+  --rface-alpha-gray-7: rgb(39 40 41 / 0.64);
+  --rface-alpha-gray-8: rgb(39 40 41 / 0.80);
 }
 
 @supports (color: oklch(0 0 0)) {
@@ -362,27 +365,53 @@
 }
 
 /* Brand from one color: set --rface-palette-brand-source on :root, or on a block
-   with the class rface-scope, and the ramp follows its hue and chroma. These
-   rules only read the source, so the place of the client CSS does not matter.
-   Steps 9 and 10 darken hues from 90 to 255 (green, cyan) so white text stays
-   readable. The condition repeats steps 9 and 10: a browser that cannot read
-   them keeps the hex ramp. No cos(): Firefox 150 rejects it on a color channel. */
-@supports (color: oklch(from red calc(0.565 - min(c, 0.18) * 0.00005 * max(0, (h - 90) * (255 - h))) min(c, 0.18) h)) and
-  (color: oklch(from red calc(0.525 - min(c, 0.18) * 0.00005 * max(0, (h - 90) * (255 - h))) calc(min(c, 0.18) * 0.9389) h)) {
+   with the class rface-scope. These rules only read the source, so the place of
+   the client CSS does not matter.
+
+   Step 9 is the client color itself. "contrast" is the text on it: white when
+   the luminance y is below 0.179, black above, so the contrast is 4.5 or more on
+   any color. Step 10 and "pressed" get darker. "up" is 1 where darker does not
+   work, and they get lighter: on a very dark color the change is not visible, on
+   a middle color the black text becomes hard to read. "line" is for a border, an icon, and a focus ring: it is
+   dark enough for a light page. The other steps take hue and chroma only.
+
+   The condition repeats the real formulas: a browser that cannot read them keeps
+   the hex ramp. No cos(): Firefox 150 rejects it on a color channel. The source
+   is registered as a color: a mistyped client value falls back to the parent
+   color or the default one. "/ 1" keeps the ramp opaque for any source. */
+@property --rface-palette-brand-source {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.565 0.180 255);
+}
+
+@supports (color: oklch(from red 0.430 calc(min(c, 0.18) * 0.7) h / 1)) and
+  (color: oklch(from red calc(0.565 - min(c, 0.18) * 0.00005 * max(0, (h - 90) * (255 - h))) min(c, 0.18) h / 1)) and
+  (color: color(from red xyz-d65 calc(x * (1 - (clamp(0, (y - 0.07) * (y - 0.179) * (0.28 - y) * 1e9, 1) * 0.25 * (y + 0.05)) - (1 - clamp(0, (y - 0.07) * (y - 0.179) * (0.28 - y) * 1e9, 1)) * (0.17 + clamp(0, (0.179 - y) * 1e9, 1) * 0.03)) + 0.95046 * (clamp(0, (y - 0.07) * (y - 0.179) * (0.28 - y) * 1e9, 1) * 0.25 * (y + 0.05))) calc(y * (1 - (clamp(0, (y - 0.07) * (y - 0.179) * (0.28 - y) * 1e9, 1) * 0.25 * (y + 0.05)) - (1 - clamp(0, (y - 0.07) * (y - 0.179) * (0.28 - y) * 1e9, 1)) * (0.17 + clamp(0, (0.179 - y) * 1e9, 1) * 0.03)) + (clamp(0, (y - 0.07) * (y - 0.179) * (0.28 - y) * 1e9, 1) * 0.25 * (y + 0.05))) calc(z * (1 - (clamp(0, (y - 0.07) * (y - 0.179) * (0.28 - y) * 1e9, 1) * 0.25 * (y + 0.05)) - (1 - clamp(0, (y - 0.07) * (y - 0.179) * (0.28 - y) * 1e9, 1)) * (0.17 + clamp(0, (0.179 - y) * 1e9, 1) * 0.03)) + 1.08906 * (clamp(0, (y - 0.07) * (y - 0.179) * (0.28 - y) * 1e9, 1) * 0.25 * (y + 0.05))) / 1)) and
+  (color: color(from red xyz-d65 calc(0.95046 * clamp(0, (0.179 - y) * 1e9, 1)) clamp(0, (0.179 - y) * 1e9, 1) calc(1.08906 * clamp(0, (0.179 - y) * 1e9, 1)) / 1)) {
   :root,
   .rface-scope {
     --rface-private-brand-source: var(--rface-palette-brand-source, oklch(0.565 0.180 255));
-    --rface-palette-brand-1: oklch(from var(--rface-private-brand-source) 0.992 calc(min(c, 0.18) * 0.0222) h);
-    --rface-palette-brand-2: oklch(from var(--rface-private-brand-source) 0.968 calc(min(c, 0.18) * 0.0833) h);
-    --rface-palette-brand-3: oklch(from var(--rface-private-brand-source) 0.938 calc(min(c, 0.18) * 0.1667) h);
-    --rface-palette-brand-4: oklch(from var(--rface-private-brand-source) 0.905 calc(min(c, 0.18) * 0.2556) h);
-    --rface-palette-brand-5: oklch(from var(--rface-private-brand-source) 0.868 calc(min(c, 0.18) * 0.3611) h);
-    --rface-palette-brand-6: oklch(from var(--rface-private-brand-source) 0.820 calc(min(c, 0.18) * 0.5) h);
-    --rface-palette-brand-7: oklch(from var(--rface-private-brand-source) 0.755 calc(min(c, 0.18) * 0.6944) h);
-    --rface-palette-brand-8: oklch(from var(--rface-private-brand-source) 0.680 calc(min(c, 0.18) * 0.8778) h);
-    --rface-palette-brand-9: oklch(from var(--rface-private-brand-source) calc(0.565 - min(c, 0.18) * 0.00005 * max(0, (h - 90) * (255 - h))) min(c, 0.18) h);
-    --rface-palette-brand-10: oklch(from var(--rface-private-brand-source) calc(0.525 - min(c, 0.18) * 0.00005 * max(0, (h - 90) * (255 - h))) calc(min(c, 0.18) * 0.9389) h);
-    --rface-palette-brand-11: oklch(from var(--rface-private-brand-source) 0.430 calc(min(c, 0.18) * 0.7) h);
-    --rface-palette-brand-12: oklch(from var(--rface-private-brand-source) 0.275 calc(min(c, 0.18) * 0.4222) h);
+    --rface-private-brand-up: clamp(0, (y - 0.07) * (y - 0.179) * (0.28 - y) * 1e9, 1);
+    --rface-private-brand-hover-light: (var(--rface-private-brand-up) * 0.25 * (y + 0.05));
+    --rface-private-brand-hover-keep: (1 - var(--rface-private-brand-hover-light) - (1 - var(--rface-private-brand-up)) * (0.17 + var(--rface-private-brand-white) * 0.03));
+    --rface-private-brand-pressed-light: (var(--rface-private-brand-up) * 0.7 * (y + 0.05));
+    --rface-private-brand-pressed-keep: (1 - var(--rface-private-brand-pressed-light) - (1 - var(--rface-private-brand-up)) * (0.35 + var(--rface-private-brand-white) * 0.21));
+    --rface-private-brand-white: clamp(0, (0.179 - y) * 1e9, 1);
+    --rface-palette-brand-1: oklch(from var(--rface-private-brand-source) 0.992 calc(min(c, 0.18) * 0.0222) h / 1);
+    --rface-palette-brand-2: oklch(from var(--rface-private-brand-source) 0.968 calc(min(c, 0.18) * 0.0833) h / 1);
+    --rface-palette-brand-3: oklch(from var(--rface-private-brand-source) 0.938 calc(min(c, 0.18) * 0.1667) h / 1);
+    --rface-palette-brand-4: oklch(from var(--rface-private-brand-source) 0.905 calc(min(c, 0.18) * 0.2556) h / 1);
+    --rface-palette-brand-5: oklch(from var(--rface-private-brand-source) 0.868 calc(min(c, 0.18) * 0.3611) h / 1);
+    --rface-palette-brand-6: oklch(from var(--rface-private-brand-source) 0.820 calc(min(c, 0.18) * 0.5) h / 1);
+    --rface-palette-brand-7: oklch(from var(--rface-private-brand-source) 0.755 calc(min(c, 0.18) * 0.6944) h / 1);
+    --rface-palette-brand-8: oklch(from var(--rface-private-brand-source) 0.680 calc(min(c, 0.18) * 0.8778) h / 1);
+    --rface-palette-brand-9: color(from var(--rface-private-brand-source) xyz-d65 x y z / 1);
+    --rface-palette-brand-10: color(from var(--rface-private-brand-source) xyz-d65 calc(x * var(--rface-private-brand-hover-keep) + 0.95046 * var(--rface-private-brand-hover-light)) calc(y * var(--rface-private-brand-hover-keep) + var(--rface-private-brand-hover-light)) calc(z * var(--rface-private-brand-hover-keep) + 1.08906 * var(--rface-private-brand-hover-light)) / 1);
+    --rface-palette-brand-11: oklch(from var(--rface-private-brand-source) 0.430 calc(min(c, 0.18) * 0.7) h / 1);
+    --rface-palette-brand-12: oklch(from var(--rface-private-brand-source) 0.275 calc(min(c, 0.18) * 0.4222) h / 1);
+    --rface-palette-brand-pressed: color(from var(--rface-private-brand-source) xyz-d65 calc(x * var(--rface-private-brand-pressed-keep) + 0.95046 * var(--rface-private-brand-pressed-light)) calc(y * var(--rface-private-brand-pressed-keep) + var(--rface-private-brand-pressed-light)) calc(z * var(--rface-private-brand-pressed-keep) + 1.08906 * var(--rface-private-brand-pressed-light)) / 1);
+    --rface-palette-brand-contrast: color(from var(--rface-private-brand-source) xyz-d65 calc(0.95046 * var(--rface-private-brand-white)) var(--rface-private-brand-white) calc(1.08906 * var(--rface-private-brand-white)) / 1);
+    --rface-palette-brand-line: oklch(from var(--rface-private-brand-source) calc(0.565 - min(c, 0.18) * 0.00005 * max(0, (h - 90) * (255 - h))) min(c, 0.18) h / 1);
   }
 }

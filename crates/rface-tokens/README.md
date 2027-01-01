@@ -49,7 +49,7 @@ Values are authored in OKLCH. Each color also has an sRGB hex value for browsers
 
 ## Brand color
 
-Set one color on `:root`. All 12 brand steps follow it. Your rule may stand before or after the token CSS:
+Set one color on `:root`. The whole brand ramp follows it. Your rule may stand before or after the token CSS:
 
 ```css
 :root {
@@ -73,13 +73,24 @@ Without the class the block keeps the brand of the page. A scope inside a scope 
 
 To change any other name, put your rule after the token CSS.
 
-The ramp takes hue and chroma from the source. Lightness belongs to rface, so text stays readable for any hue. The source color itself may not appear unchanged in the ramp: a light yellow gives a darker step 9.
+A mistyped color does not break the page: the browser takes the color of the parent, or the default blue. Transparency of the source is ignored.
+
+Step 9 is your color, unchanged. Four names go with it:
+
+| Name | Job |
+| --- | --- |
+| `--rface-palette-brand-contrast` | text on the brand color: black or white, whichever reads better |
+| `--rface-palette-brand-10` | brand color under the pointer |
+| `--rface-palette-brand-pressed` | brand color while pressed |
+| `--rface-palette-brand-line` | border, icon, and focus ring: the brand hue, dark enough to see on a light page |
+
+The text has a contrast of at least 4.5:1 on steps 9, 10, and "pressed" for any source color. The other steps take hue and chroma from the source and keep the lightness of rface.
 
 A custom source needs relative color syntax: Chrome 125, Firefox 128, Safari 18, or later. An older browser shows the default blue ramp.
 
-Most ramps take light text on step 9. Amber and yellow take dark text on step 9.
+Other ramps have a fixed text color: white on step 9, and black on step 9 of amber and yellow.
 
-The focus ring takes `--rface-palette-brand-9`. Steps 7 and 8 are too faint for it: a focus ring needs 3:1 contrast with the background.
+The focus ring takes `--rface-palette-brand-line`. It has the 3:1 contrast with a light background that a focus ring needs.
 
 ## Primitive alpha
 
@@ -91,7 +102,7 @@ Eight steps, faint to dense:
 
 ## Variables
 
-171 primitive names, with the brand source that you set. Names with `--rface-private-` are internal: do not read or set them. Semantic color, measure, and component tokens are not in this file yet.
+174 primitive names, with the brand source that you set. Names with `--rface-private-` are internal: do not read or set them. Semantic color, measure, and component tokens are not in this file yet.
 
 ## Preview
 

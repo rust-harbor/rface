@@ -31,6 +31,8 @@ If `cargo fmt --all -- --check` fails, format the tree with `cargo fmt --all` an
 
 A change that touches a gallery or browser WASM also needs a local open of that gallery. Confirm the widget, theme, and keyboard path the change claims to support.
 
+The same checks run on GitHub for every pull request.
+
 Do not commit a red tree. Do not skip Clippy warnings.
 
 ## Pull requests

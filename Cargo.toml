@@ -6,6 +6,7 @@ members = [
 ]
 
 [workspace.package]
+repository = "https://github.com/rust-harbor/rface"
 version = "0.1.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"

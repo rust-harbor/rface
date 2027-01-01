@@ -4,14 +4,13 @@ use std::env;
 use std::fs;
 use std::path::PathBuf;
 
-const SOURCES: [&str; 7] = [
+const SOURCES: [&str; 6] = [
     "primitive.css",
     "semantic-color.css",
     "measure.css",
     "component.css",
-    "theme-light.css",
-    "theme-dark.css",
-    "theme-high-contrast.css",
+    "theme.css",
+    "high-contrast.css",
 ];
 
 fn main() {
