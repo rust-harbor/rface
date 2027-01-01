@@ -34,7 +34,7 @@ Each hue has 12 steps. The same step number means the same job on every ramp.
 | 4 | hovered element background |
 | 5 | pressed or selected element background |
 | 6 | subtle border and separator |
-| 7 | element border and focus ring |
+| 7 | element border |
 | 8 | hovered element border |
 | 9 | solid fill |
 | 10 | hovered solid fill |
@@ -48,6 +48,8 @@ Names: `--rface-palette-{ramp}-{step}`. Also `--rface-palette-white` and `--rfac
 Values are authored in OKLCH, with an sRGB hex fallback on the line above.
 
 Most ramps take light text on step 9. Amber and yellow take dark text on step 9.
+
+The focus ring takes `--rface-palette-brand-9`. Steps 7 and 8 are too faint for it: a focus ring needs 3:1 contrast with the background.
 
 ## Primitive alpha
 
@@ -64,3 +66,7 @@ Eight steps, faint to dense:
 ## Preview
 
 Open [`examples/tokens-preview/index.html`](../../examples/tokens-preview/index.html) to inspect the ramps and alpha scales.
+
+## License
+
+MIT OR Apache-2.0.

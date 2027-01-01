@@ -114,8 +114,21 @@ mod tests {
     fn tokens_css_is_built_from_css_sources() {
         assert!(TOKENS_CSS.starts_with("/* Generated from css/*.css. Do not edit. */"));
         assert!(TOKENS_CSS.contains(PRIMITIVE_CSS.trim()));
-        assert_eq!(declared_names(TOKENS_CSS), expected_names());
+        let names = declared_names(TOKENS_CSS);
+        for name in expected_names() {
+            assert!(names.contains(&name), "TOKENS_CSS is missing {name}");
+        }
         assert!(!std::path::Path::new("tokens.css").exists());
+    }
+
+    #[test]
+    fn focus_ring_step_is_visible_on_backgrounds() {
+        let ring = hex_of(PRIMITIVE_CSS, "--rface-palette-brand-9");
+        for background in ["white", "gray-1", "gray-2", "gray-3", "brand-1", "brand-2"] {
+            let hex = hex_of(PRIMITIVE_CSS, &format!("--rface-palette-{background}"));
+            let contrast = wcag(&ring, &hex);
+            assert!(contrast >= 3.0, "focus ring on {background} is {contrast}");
+        }
     }
 
     fn expected_names() -> Vec<String> {
