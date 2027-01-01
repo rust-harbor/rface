@@ -1,312 +1,178 @@
 /* Primitive color ramps and alpha. Widget CSS does not read these names. */
 
+/* Values for every browser. A custom property keeps its last declaration even
+   when the browser cannot read it, so newer syntax sits inside @supports. */
 :root {
   /* gray */
   --rface-palette-gray-1: #fcfcfd;
-  --rface-palette-gray-1: oklch(0.992 0.000 250);
   --rface-palette-gray-2: #f4f4f5;
-  --rface-palette-gray-2: oklch(0.968 0.001 250);
   --rface-palette-gray-3: #eaeaeb;
-  --rface-palette-gray-3: oklch(0.938 0.002 250);
   --rface-palette-gray-4: #dee0e1;
-  --rface-palette-gray-4: oklch(0.905 0.003 250);
   --rface-palette-gray-5: #d2d4d6;
-  --rface-palette-gray-5: oklch(0.868 0.004 250);
   --rface-palette-gray-6: #c2c4c7;
-  --rface-palette-gray-6: oklch(0.820 0.005 250);
   --rface-palette-gray-7: #adb0b3;
-  --rface-palette-gray-7: oklch(0.755 0.006 250);
   --rface-palette-gray-8: #95999c;
-  --rface-palette-gray-8: oklch(0.680 0.007 250);
   --rface-palette-gray-9: #717579;
-  --rface-palette-gray-9: oklch(0.560 0.008 250);
   --rface-palette-gray-10: #66696d;
-  --rface-palette-gray-10: oklch(0.520 0.008 250);
   --rface-palette-gray-11: #4d5053;
-  --rface-palette-gray-11: oklch(0.430 0.006 250);
   --rface-palette-gray-12: #262829;
-  --rface-palette-gray-12: oklch(0.275 0.003 250);
 
-  /* brand: set the source on :root, the ramp follows its hue and chroma.
-     Steps 9 and 10 darken green and cyan hues so white text stays readable. */
-  --rface-palette-brand-source: oklch(0.565 0.180 255);
-  --rface-palette-brand-1: oklch(from var(--rface-palette-brand-source) 0.992 calc(min(c, 0.18) * 0.0222) h);
-  --rface-palette-brand-2: oklch(from var(--rface-palette-brand-source) 0.968 calc(min(c, 0.18) * 0.0833) h);
-  --rface-palette-brand-3: oklch(from var(--rface-palette-brand-source) 0.938 calc(min(c, 0.18) * 0.1667) h);
-  --rface-palette-brand-4: oklch(from var(--rface-palette-brand-source) 0.905 calc(min(c, 0.18) * 0.2556) h);
-  --rface-palette-brand-5: oklch(from var(--rface-palette-brand-source) 0.868 calc(min(c, 0.18) * 0.3611) h);
-  --rface-palette-brand-6: oklch(from var(--rface-palette-brand-source) 0.820 calc(min(c, 0.18) * 0.5) h);
-  --rface-palette-brand-7: oklch(from var(--rface-palette-brand-source) 0.755 calc(min(c, 0.18) * 0.6944) h);
-  --rface-palette-brand-8: oklch(from var(--rface-palette-brand-source) 0.680 calc(min(c, 0.18) * 0.8778) h);
-  --rface-palette-brand-9: oklch(from var(--rface-palette-brand-source) calc(0.565 - min(c, 0.18) * 0.4 * max(0, cos((h - 170) * 1deg) - 0.0872)) min(c, 0.18) h);
-  --rface-palette-brand-10: oklch(from var(--rface-palette-brand-source) calc(0.525 - min(c, 0.18) * 0.4 * max(0, cos((h - 170) * 1deg) - 0.0872)) calc(min(c, 0.18) * 0.9389) h);
-  --rface-palette-brand-11: oklch(from var(--rface-palette-brand-source) 0.430 calc(min(c, 0.18) * 0.7) h);
-  --rface-palette-brand-12: oklch(from var(--rface-palette-brand-source) 0.275 calc(min(c, 0.18) * 0.4222) h);
+  /* brand */
+  --rface-palette-brand-1: #fbfdff;
+  --rface-palette-brand-2: #eef5ff;
+  --rface-palette-brand-3: #deecff;
+  --rface-palette-brand-4: #cce2fe;
+  --rface-palette-brand-5: #b8d6fe;
+  --rface-palette-brand-6: #9dc7fe;
+  --rface-palette-brand-7: #77b2fd;
+  --rface-palette-brand-8: #4d99f7;
+  --rface-palette-brand-9: #0e74dc;
+  --rface-palette-brand-10: #0868c8;
+  --rface-palette-brand-11: #134f93;
+  --rface-palette-brand-12: #09274c;
 
   /* red */
   --rface-palette-red-1: #fffbfb;
-  --rface-palette-red-1: oklch(0.992 0.004 25);
   --rface-palette-red-2: #fff1ef;
-  --rface-palette-red-2: oklch(0.968 0.015 25);
   --rface-palette-red-3: #ffe3e0;
-  --rface-palette-red-3: oklch(0.938 0.031 25);
   --rface-palette-red-4: #fed4d0;
-  --rface-palette-red-4: oklch(0.905 0.048 25);
   --rface-palette-red-5: #fec3bd;
-  --rface-palette-red-5: oklch(0.868 0.069 25);
   --rface-palette-red-6: #feaba4;
-  --rface-palette-red-6: oklch(0.820 0.099 25);
   --rface-palette-red-7: #fe8880;
-  --rface-palette-red-7: oklch(0.755 0.144 25);
   --rface-palette-red-8: #f1645e;
-  --rface-palette-red-8: oklch(0.680 0.176 25);
   --rface-palette-red-9: #d93539;
-  --rface-palette-red-9: oklch(0.585 0.200 25);
   --rface-palette-red-10: #c62e32;
-  --rface-palette-red-10: oklch(0.545 0.188 25);
   --rface-palette-red-11: #8d2425;
-  --rface-palette-red-11: oklch(0.430 0.140 25);
   --rface-palette-red-12: #491111;
-  --rface-palette-red-12: oklch(0.275 0.084 25);
 
   /* green */
   --rface-palette-green-1: #fafefa;
-  --rface-palette-green-1: oklch(0.992 0.006 145);
   --rface-palette-green-2: #eef8ee;
-  --rface-palette-green-2: oklch(0.968 0.016 145);
   --rface-palette-green-3: #def1de;
-  --rface-palette-green-3: oklch(0.938 0.032 145);
   --rface-palette-green-4: #cbe9cb;
-  --rface-palette-green-4: oklch(0.905 0.051 145);
   --rface-palette-green-5: #b7e1b7;
-  --rface-palette-green-5: oklch(0.868 0.072 145);
   --rface-palette-green-6: #9ed59f;
-  --rface-palette-green-6: oklch(0.820 0.093 145);
   --rface-palette-green-7: #7ec380;
-  --rface-palette-green-7: oklch(0.755 0.118 145);
   --rface-palette-green-8: #5aaf5f;
-  --rface-palette-green-8: oklch(0.680 0.141 145);
   --rface-palette-green-9: #1a872b;
-  --rface-palette-green-9: oklch(0.545 0.160 145);
   --rface-palette-green-10: #137a24;
-  --rface-palette-green-10: oklch(0.505 0.150 145);
   --rface-palette-green-11: #1e5f25;
-  --rface-palette-green-11: oklch(0.430 0.112 145);
   --rface-palette-green-12: #0e3011;
-  --rface-palette-green-12: oklch(0.275 0.067 145);
 
   /* amber */
   --rface-palette-amber-1: #fefcf9;
-  --rface-palette-amber-1: oklch(0.992 0.005 75);
   --rface-palette-amber-2: #f9f3ec;
-  --rface-palette-amber-2: oklch(0.968 0.012 75);
   --rface-palette-amber-3: #f4e9da;
-  --rface-palette-amber-3: oklch(0.938 0.023 75);
   --rface-palette-amber-4: #efddc5;
-  --rface-palette-amber-4: oklch(0.905 0.038 75);
   --rface-palette-amber-5: #e8cfae;
-  --rface-palette-amber-5: oklch(0.868 0.053 75);
   --rface-palette-amber-6: #debe93;
-  --rface-palette-amber-6: oklch(0.820 0.068 75);
   --rface-palette-amber-7: #d0a870;
-  --rface-palette-amber-7: oklch(0.755 0.087 75);
   --rface-palette-amber-8: #be8f4a;
-  --rface-palette-amber-8: oklch(0.680 0.103 75);
   --rface-palette-amber-9: #fec675;
-  --rface-palette-amber-9: oklch(0.860 0.117 75);
   --rface-palette-amber-10: #ebb76c;
-  --rface-palette-amber-10: oklch(0.810 0.110 75);
   --rface-palette-amber-11: #7f5c28;
-  --rface-palette-amber-11: oklch(0.500 0.082 75);
   --rface-palette-amber-12: #422f14;
-  --rface-palette-amber-12: oklch(0.320 0.049 75);
 
   /* blue */
   --rface-palette-blue-1: #fafdff;
-  --rface-palette-blue-1: oklch(0.992 0.004 240);
   --rface-palette-blue-2: #edf6fc;
-  --rface-palette-blue-2: oklch(0.968 0.012 240);
   --rface-palette-blue-3: #dcedfa;
-  --rface-palette-blue-3: oklch(0.938 0.025 240);
   --rface-palette-blue-4: #c9e4f8;
-  --rface-palette-blue-4: oklch(0.905 0.040 240);
   --rface-palette-blue-5: #b3d9f5;
-  --rface-palette-blue-5: oklch(0.868 0.056 240);
   --rface-palette-blue-6: #99cbef;
-  --rface-palette-blue-6: oklch(0.820 0.072 240);
   --rface-palette-blue-7: #77b8e4;
-  --rface-palette-blue-7: oklch(0.755 0.092 240);
   --rface-palette-blue-8: #52a1d5;
-  --rface-palette-blue-8: oklch(0.680 0.110 240);
   --rface-palette-blue-9: #097bb4;
-  --rface-palette-blue-9: oklch(0.555 0.125 240);
   --rface-palette-blue-10: #076fa3;
-  --rface-palette-blue-10: oklch(0.515 0.116 240);
   --rface-palette-blue-11: #16557b;
-  --rface-palette-blue-11: oklch(0.430 0.087 240);
   --rface-palette-blue-12: #0a2b3f;
-  --rface-palette-blue-12: oklch(0.275 0.052 240);
 
   /* cyan */
   --rface-palette-cyan-1: #fafdfe;
-  --rface-palette-cyan-1: oklch(0.992 0.004 210);
   --rface-palette-cyan-2: #eef6f8;
-  --rface-palette-cyan-2: oklch(0.968 0.009 210);
   --rface-palette-cyan-3: #ddeef1;
-  --rface-palette-cyan-3: oklch(0.938 0.019 210);
   --rface-palette-cyan-4: #cae6eb;
-  --rface-palette-cyan-4: oklch(0.905 0.030 210);
   --rface-palette-cyan-5: #b5dce3;
-  --rface-palette-cyan-5: oklch(0.868 0.042 210);
   --rface-palette-cyan-6: #9cced8;
-  --rface-palette-cyan-6: oklch(0.820 0.054 210);
   --rface-palette-cyan-7: #7abcc8;
-  --rface-palette-cyan-7: oklch(0.755 0.069 210);
   --rface-palette-cyan-8: #55a6b4;
-  --rface-palette-cyan-8: oklch(0.680 0.082 210);
   --rface-palette-cyan-9: #0a8090;
-  --rface-palette-cyan-9: oklch(0.550 0.093 210);
   --rface-palette-cyan-10: #087381;
-  --rface-palette-cyan-10: oklch(0.510 0.087 210);
   --rface-palette-cyan-11: #185964;
-  --rface-palette-cyan-11: oklch(0.430 0.065 210);
   --rface-palette-cyan-12: #0b2d32;
-  --rface-palette-cyan-12: oklch(0.275 0.039 210);
 
   /* purple */
   --rface-palette-purple-1: #fdfcff;
-  --rface-palette-purple-1: oklch(0.992 0.005 305);
   --rface-palette-purple-2: #f7f2ff;
-  --rface-palette-purple-2: oklch(0.968 0.018 305);
   --rface-palette-purple-3: #f0e5ff;
-  --rface-palette-purple-3: oklch(0.938 0.036 305);
   --rface-palette-purple-4: #e8d7fe;
-  --rface-palette-purple-4: oklch(0.905 0.056 305);
   --rface-palette-purple-5: #e0c7fe;
-  --rface-palette-purple-5: oklch(0.868 0.079 305);
   --rface-palette-purple-6: #d4b3fb;
-  --rface-palette-purple-6: oklch(0.820 0.104 305);
   --rface-palette-purple-7: #c399f3;
-  --rface-palette-purple-7: oklch(0.755 0.133 305);
   --rface-palette-purple-8: #af7ce6;
-  --rface-palette-purple-8: oklch(0.680 0.158 305);
   --rface-palette-purple-9: #9457ce;
-  --rface-palette-purple-9: oklch(0.580 0.180 305);
   --rface-palette-purple-10: #864ebc;
-  --rface-palette-purple-10: oklch(0.540 0.169 305);
   --rface-palette-purple-11: #603a86;
-  --rface-palette-purple-11: oklch(0.430 0.126 305);
   --rface-palette-purple-12: #301c45;
-  --rface-palette-purple-12: oklch(0.275 0.076 305);
 
   /* orange */
   --rface-palette-orange-1: #fffcfa;
-  --rface-palette-orange-1: oklch(0.992 0.004 50);
   --rface-palette-orange-2: #fdf2ec;
-  --rface-palette-orange-2: oklch(0.968 0.015 50);
   --rface-palette-orange-3: #fce5d9;
-  --rface-palette-orange-3: oklch(0.938 0.030 50);
   --rface-palette-orange-4: #fbd7c4;
-  --rface-palette-orange-4: oklch(0.905 0.048 50);
   --rface-palette-orange-5: #f9c8ad;
-  --rface-palette-orange-5: oklch(0.868 0.067 50);
   --rface-palette-orange-6: #f3b492;
-  --rface-palette-orange-6: oklch(0.820 0.086 50);
   --rface-palette-orange-7: #e89a6e;
-  --rface-palette-orange-7: oklch(0.755 0.110 50);
   --rface-palette-orange-8: #d87e48;
-  --rface-palette-orange-8: oklch(0.680 0.131 50);
   --rface-palette-orange-9: #bc5808;
-  --rface-palette-orange-9: oklch(0.575 0.149 50);
   --rface-palette-orange-10: #aa5007;
-  --rface-palette-orange-10: oklch(0.535 0.139 50);
   --rface-palette-orange-11: #7c3b0f;
-  --rface-palette-orange-11: oklch(0.430 0.104 50);
   --rface-palette-orange-12: #3f1d07;
-  --rface-palette-orange-12: oklch(0.275 0.063 50);
 
   /* pink */
   --rface-palette-pink-1: #fffbfd;
-  --rface-palette-pink-1: oklch(0.992 0.004 350);
   --rface-palette-pink-2: #fff0f6;
-  --rface-palette-pink-2: oklch(0.968 0.018 350);
   --rface-palette-pink-3: #ffe1ee;
-  --rface-palette-pink-3: oklch(0.938 0.036 350);
   --rface-palette-pink-4: #fed1e5;
-  --rface-palette-pink-4: oklch(0.905 0.057 350);
   --rface-palette-pink-5: #febedb;
-  --rface-palette-pink-5: oklch(0.868 0.081 350);
   --rface-palette-pink-6: #f8a8ce;
-  --rface-palette-pink-6: oklch(0.820 0.104 350);
   --rface-palette-pink-7: #ee8bbb;
-  --rface-palette-pink-7: oklch(0.755 0.133 350);
   --rface-palette-pink-8: #de6aa6;
-  --rface-palette-pink-8: oklch(0.680 0.158 350);
   --rface-palette-pink-9: #c5438b;
-  --rface-palette-pink-9: oklch(0.585 0.180 350);
   --rface-palette-pink-10: #b33b7e;
-  --rface-palette-pink-10: oklch(0.545 0.169 350);
   --rface-palette-pink-11: #7f2c59;
-  --rface-palette-pink-11: oklch(0.430 0.126 350);
   --rface-palette-pink-12: #41152d;
-  --rface-palette-pink-12: oklch(0.275 0.076 350);
 
   /* teal */
   --rface-palette-teal-1: #fafdfc;
-  --rface-palette-teal-1: oklch(0.992 0.004 180);
   --rface-palette-teal-2: #eef7f5;
-  --rface-palette-teal-2: oklch(0.968 0.010 180);
   --rface-palette-teal-3: #ddefeb;
-  --rface-palette-teal-3: oklch(0.938 0.019 180);
   --rface-palette-teal-4: #cbe7e0;
-  --rface-palette-teal-4: oklch(0.905 0.031 180);
   --rface-palette-teal-5: #b6ded5;
-  --rface-palette-teal-5: oklch(0.868 0.044 180);
   --rface-palette-teal-6: #9dd1c5;
-  --rface-palette-teal-6: oklch(0.820 0.056 180);
   --rface-palette-teal-7: #7bbfb1;
-  --rface-palette-teal-7: oklch(0.755 0.072 180);
   --rface-palette-teal-8: #56aa9a;
-  --rface-palette-teal-8: oklch(0.680 0.085 180);
   --rface-palette-teal-9: #0a8272;
-  --rface-palette-teal-9: oklch(0.545 0.097 180);
   --rface-palette-teal-10: #087567;
-  --rface-palette-teal-10: oklch(0.505 0.090 180);
   --rface-palette-teal-11: #195c51;
-  --rface-palette-teal-11: oklch(0.430 0.068 180);
   --rface-palette-teal-12: #0c2e28;
-  --rface-palette-teal-12: oklch(0.275 0.041 180);
 
   /* yellow */
   --rface-palette-yellow-1: #fdfdf7;
-  --rface-palette-yellow-1: oklch(0.992 0.007 100);
   --rface-palette-yellow-2: #f7f5e8;
-  --rface-palette-yellow-2: oklch(0.968 0.018 100);
   --rface-palette-yellow-3: #f0ecd1;
-  --rface-palette-yellow-3: oklch(0.938 0.035 100);
   --rface-palette-yellow-4: #e8e1b7;
-  --rface-palette-yellow-4: oklch(0.905 0.056 100);
   --rface-palette-yellow-5: #dfd599;
-  --rface-palette-yellow-5: oklch(0.868 0.079 100);
   --rface-palette-yellow-6: #d3c676;
-  --rface-palette-yellow-6: oklch(0.820 0.102 100);
   --rface-palette-yellow-7: #c3b143;
-  --rface-palette-yellow-7: oklch(0.755 0.130 100);
   --rface-palette-yellow-8: #ad990e;
-  --rface-palette-yellow-8: oklch(0.680 0.139 100);
   --rface-palette-yellow-9: #ecd218;
-  --rface-palette-yellow-9: oklch(0.860 0.175 100);
   --rface-palette-yellow-10: #dac216;
-  --rface-palette-yellow-10: oklch(0.810 0.165 100);
   --rface-palette-yellow-11: #716406;
-  --rface-palette-yellow-11: oklch(0.500 0.102 100);
   --rface-palette-yellow-12: #3b3301;
-  --rface-palette-yellow-12: oklch(0.320 0.065 100);
 
   --rface-palette-white: #ffffff;
-  --rface-palette-white: oklch(1.000 0.000 0);
   --rface-palette-black: #000000;
-  --rface-palette-black: oklch(0.000 0.000 0);
 
   --rface-alpha-black-1: rgb(0 0 0 / 0.05);
   --rface-alpha-black-2: rgb(0 0 0 / 0.10);
@@ -332,4 +198,186 @@
   --rface-alpha-gray-6: rgb(38 40 41 / 0.48);
   --rface-alpha-gray-7: rgb(38 40 41 / 0.64);
   --rface-alpha-gray-8: rgb(38 40 41 / 0.80);
+}
+
+@supports (color: oklch(0 0 0)) {
+  :root {
+    /* gray */
+    --rface-palette-gray-1: oklch(0.992 0.000 250);
+    --rface-palette-gray-2: oklch(0.968 0.001 250);
+    --rface-palette-gray-3: oklch(0.938 0.002 250);
+    --rface-palette-gray-4: oklch(0.905 0.003 250);
+    --rface-palette-gray-5: oklch(0.868 0.004 250);
+    --rface-palette-gray-6: oklch(0.820 0.005 250);
+    --rface-palette-gray-7: oklch(0.755 0.006 250);
+    --rface-palette-gray-8: oklch(0.680 0.007 250);
+    --rface-palette-gray-9: oklch(0.560 0.008 250);
+    --rface-palette-gray-10: oklch(0.520 0.008 250);
+    --rface-palette-gray-11: oklch(0.430 0.006 250);
+    --rface-palette-gray-12: oklch(0.275 0.003 250);
+
+    /* red */
+    --rface-palette-red-1: oklch(0.992 0.004 25);
+    --rface-palette-red-2: oklch(0.968 0.015 25);
+    --rface-palette-red-3: oklch(0.938 0.031 25);
+    --rface-palette-red-4: oklch(0.905 0.048 25);
+    --rface-palette-red-5: oklch(0.868 0.069 25);
+    --rface-palette-red-6: oklch(0.820 0.099 25);
+    --rface-palette-red-7: oklch(0.755 0.144 25);
+    --rface-palette-red-8: oklch(0.680 0.176 25);
+    --rface-palette-red-9: oklch(0.585 0.200 25);
+    --rface-palette-red-10: oklch(0.545 0.188 25);
+    --rface-palette-red-11: oklch(0.430 0.140 25);
+    --rface-palette-red-12: oklch(0.275 0.084 25);
+
+    /* green */
+    --rface-palette-green-1: oklch(0.992 0.006 145);
+    --rface-palette-green-2: oklch(0.968 0.016 145);
+    --rface-palette-green-3: oklch(0.938 0.032 145);
+    --rface-palette-green-4: oklch(0.905 0.051 145);
+    --rface-palette-green-5: oklch(0.868 0.072 145);
+    --rface-palette-green-6: oklch(0.820 0.093 145);
+    --rface-palette-green-7: oklch(0.755 0.118 145);
+    --rface-palette-green-8: oklch(0.680 0.141 145);
+    --rface-palette-green-9: oklch(0.545 0.160 145);
+    --rface-palette-green-10: oklch(0.505 0.150 145);
+    --rface-palette-green-11: oklch(0.430 0.112 145);
+    --rface-palette-green-12: oklch(0.275 0.067 145);
+
+    /* amber */
+    --rface-palette-amber-1: oklch(0.992 0.005 75);
+    --rface-palette-amber-2: oklch(0.968 0.012 75);
+    --rface-palette-amber-3: oklch(0.938 0.023 75);
+    --rface-palette-amber-4: oklch(0.905 0.038 75);
+    --rface-palette-amber-5: oklch(0.868 0.053 75);
+    --rface-palette-amber-6: oklch(0.820 0.068 75);
+    --rface-palette-amber-7: oklch(0.755 0.087 75);
+    --rface-palette-amber-8: oklch(0.680 0.103 75);
+    --rface-palette-amber-9: oklch(0.860 0.117 75);
+    --rface-palette-amber-10: oklch(0.810 0.110 75);
+    --rface-palette-amber-11: oklch(0.500 0.082 75);
+    --rface-palette-amber-12: oklch(0.320 0.049 75);
+
+    /* blue */
+    --rface-palette-blue-1: oklch(0.992 0.004 240);
+    --rface-palette-blue-2: oklch(0.968 0.012 240);
+    --rface-palette-blue-3: oklch(0.938 0.025 240);
+    --rface-palette-blue-4: oklch(0.905 0.040 240);
+    --rface-palette-blue-5: oklch(0.868 0.056 240);
+    --rface-palette-blue-6: oklch(0.820 0.072 240);
+    --rface-palette-blue-7: oklch(0.755 0.092 240);
+    --rface-palette-blue-8: oklch(0.680 0.110 240);
+    --rface-palette-blue-9: oklch(0.555 0.125 240);
+    --rface-palette-blue-10: oklch(0.515 0.116 240);
+    --rface-palette-blue-11: oklch(0.430 0.087 240);
+    --rface-palette-blue-12: oklch(0.275 0.052 240);
+
+    /* cyan */
+    --rface-palette-cyan-1: oklch(0.992 0.004 210);
+    --rface-palette-cyan-2: oklch(0.968 0.009 210);
+    --rface-palette-cyan-3: oklch(0.938 0.019 210);
+    --rface-palette-cyan-4: oklch(0.905 0.030 210);
+    --rface-palette-cyan-5: oklch(0.868 0.042 210);
+    --rface-palette-cyan-6: oklch(0.820 0.054 210);
+    --rface-palette-cyan-7: oklch(0.755 0.069 210);
+    --rface-palette-cyan-8: oklch(0.680 0.082 210);
+    --rface-palette-cyan-9: oklch(0.550 0.093 210);
+    --rface-palette-cyan-10: oklch(0.510 0.087 210);
+    --rface-palette-cyan-11: oklch(0.430 0.065 210);
+    --rface-palette-cyan-12: oklch(0.275 0.039 210);
+
+    /* purple */
+    --rface-palette-purple-1: oklch(0.992 0.005 305);
+    --rface-palette-purple-2: oklch(0.968 0.018 305);
+    --rface-palette-purple-3: oklch(0.938 0.036 305);
+    --rface-palette-purple-4: oklch(0.905 0.056 305);
+    --rface-palette-purple-5: oklch(0.868 0.079 305);
+    --rface-palette-purple-6: oklch(0.820 0.104 305);
+    --rface-palette-purple-7: oklch(0.755 0.133 305);
+    --rface-palette-purple-8: oklch(0.680 0.158 305);
+    --rface-palette-purple-9: oklch(0.580 0.180 305);
+    --rface-palette-purple-10: oklch(0.540 0.169 305);
+    --rface-palette-purple-11: oklch(0.430 0.126 305);
+    --rface-palette-purple-12: oklch(0.275 0.076 305);
+
+    /* orange */
+    --rface-palette-orange-1: oklch(0.992 0.004 50);
+    --rface-palette-orange-2: oklch(0.968 0.015 50);
+    --rface-palette-orange-3: oklch(0.938 0.030 50);
+    --rface-palette-orange-4: oklch(0.905 0.048 50);
+    --rface-palette-orange-5: oklch(0.868 0.067 50);
+    --rface-palette-orange-6: oklch(0.820 0.086 50);
+    --rface-palette-orange-7: oklch(0.755 0.110 50);
+    --rface-palette-orange-8: oklch(0.680 0.131 50);
+    --rface-palette-orange-9: oklch(0.575 0.149 50);
+    --rface-palette-orange-10: oklch(0.535 0.139 50);
+    --rface-palette-orange-11: oklch(0.430 0.104 50);
+    --rface-palette-orange-12: oklch(0.275 0.063 50);
+
+    /* pink */
+    --rface-palette-pink-1: oklch(0.992 0.004 350);
+    --rface-palette-pink-2: oklch(0.968 0.018 350);
+    --rface-palette-pink-3: oklch(0.938 0.036 350);
+    --rface-palette-pink-4: oklch(0.905 0.057 350);
+    --rface-palette-pink-5: oklch(0.868 0.081 350);
+    --rface-palette-pink-6: oklch(0.820 0.104 350);
+    --rface-palette-pink-7: oklch(0.755 0.133 350);
+    --rface-palette-pink-8: oklch(0.680 0.158 350);
+    --rface-palette-pink-9: oklch(0.585 0.180 350);
+    --rface-palette-pink-10: oklch(0.545 0.169 350);
+    --rface-palette-pink-11: oklch(0.430 0.126 350);
+    --rface-palette-pink-12: oklch(0.275 0.076 350);
+
+    /* teal */
+    --rface-palette-teal-1: oklch(0.992 0.004 180);
+    --rface-palette-teal-2: oklch(0.968 0.010 180);
+    --rface-palette-teal-3: oklch(0.938 0.019 180);
+    --rface-palette-teal-4: oklch(0.905 0.031 180);
+    --rface-palette-teal-5: oklch(0.868 0.044 180);
+    --rface-palette-teal-6: oklch(0.820 0.056 180);
+    --rface-palette-teal-7: oklch(0.755 0.072 180);
+    --rface-palette-teal-8: oklch(0.680 0.085 180);
+    --rface-palette-teal-9: oklch(0.545 0.097 180);
+    --rface-palette-teal-10: oklch(0.505 0.090 180);
+    --rface-palette-teal-11: oklch(0.430 0.068 180);
+    --rface-palette-teal-12: oklch(0.275 0.041 180);
+
+    /* yellow */
+    --rface-palette-yellow-1: oklch(0.992 0.007 100);
+    --rface-palette-yellow-2: oklch(0.968 0.018 100);
+    --rface-palette-yellow-3: oklch(0.938 0.035 100);
+    --rface-palette-yellow-4: oklch(0.905 0.056 100);
+    --rface-palette-yellow-5: oklch(0.868 0.079 100);
+    --rface-palette-yellow-6: oklch(0.820 0.102 100);
+    --rface-palette-yellow-7: oklch(0.755 0.130 100);
+    --rface-palette-yellow-8: oklch(0.680 0.139 100);
+    --rface-palette-yellow-9: oklch(0.860 0.175 100);
+    --rface-palette-yellow-10: oklch(0.810 0.165 100);
+    --rface-palette-yellow-11: oklch(0.500 0.102 100);
+    --rface-palette-yellow-12: oklch(0.320 0.065 100);
+
+    --rface-palette-white: oklch(1.000 0.000 0);
+    --rface-palette-black: oklch(0.000 0.000 0);
+  }
+}
+
+/* Brand from one color: set the source on :root, the ramp follows its hue and
+   chroma. Steps 9 and 10 darken hues from 90 to 255 (green, cyan) so white text
+   stays readable. No cos(): Firefox 150 rejects it on a color channel. */
+@supports (color: oklch(from red calc(l - min(c, 0.18) * max(0, h - 90)) c h)) {
+  :root {
+    --rface-palette-brand-source: oklch(0.565 0.180 255);
+    --rface-palette-brand-1: oklch(from var(--rface-palette-brand-source) 0.992 calc(min(c, 0.18) * 0.0222) h);
+    --rface-palette-brand-2: oklch(from var(--rface-palette-brand-source) 0.968 calc(min(c, 0.18) * 0.0833) h);
+    --rface-palette-brand-3: oklch(from var(--rface-palette-brand-source) 0.938 calc(min(c, 0.18) * 0.1667) h);
+    --rface-palette-brand-4: oklch(from var(--rface-palette-brand-source) 0.905 calc(min(c, 0.18) * 0.2556) h);
+    --rface-palette-brand-5: oklch(from var(--rface-palette-brand-source) 0.868 calc(min(c, 0.18) * 0.3611) h);
+    --rface-palette-brand-6: oklch(from var(--rface-palette-brand-source) 0.820 calc(min(c, 0.18) * 0.5) h);
+    --rface-palette-brand-7: oklch(from var(--rface-palette-brand-source) 0.755 calc(min(c, 0.18) * 0.6944) h);
+    --rface-palette-brand-8: oklch(from var(--rface-palette-brand-source) 0.680 calc(min(c, 0.18) * 0.8778) h);
+    --rface-palette-brand-9: oklch(from var(--rface-palette-brand-source) calc(0.565 - min(c, 0.18) * 0.00005 * max(0, (h - 90) * (255 - h))) min(c, 0.18) h);
+    --rface-palette-brand-10: oklch(from var(--rface-palette-brand-source) calc(0.525 - min(c, 0.18) * 0.00005 * max(0, (h - 90) * (255 - h))) calc(min(c, 0.18) * 0.9389) h);
+    --rface-palette-brand-11: oklch(from var(--rface-palette-brand-source) 0.430 calc(min(c, 0.18) * 0.7) h);
+    --rface-palette-brand-12: oklch(from var(--rface-palette-brand-source) 0.275 calc(min(c, 0.18) * 0.4222) h);
+  }
 }

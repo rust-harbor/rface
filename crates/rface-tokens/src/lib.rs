@@ -19,33 +19,56 @@ mod tests {
     const BRIGHT_SOLIDS: [&str; 2] = ["amber", "yellow"];
 
     /// Lightness shift of brand steps 9 and 10, as written in the CSS.
-    const BRAND_SHIFT: &str = " - min(c, 0.18) * 0.4 * max(0, cos((h - 170) * 1deg) - 0.0872))";
+    const BRAND_SHIFT: &str = " - min(c, 0.18) * 0.00005 * max(0, (h - 90) * (255 - h)))";
 
     #[test]
     fn primitive_css_declares_exactly_the_named_set() {
-        let names = declared_names(PRIMITIVE_CSS);
-        let expected = expected_names();
+        let mut names = declared_names(PRIMITIVE_CSS);
+        let mut expected = expected_names();
+        names.sort();
+        expected.sort();
         assert_eq!(names, expected);
         assert_eq!(names.len(), 171);
         assert!(!PRIMITIVE_CSS.contains("--wa-"));
         assert!(!PRIMITIVE_CSS.contains("--rface-color-"));
     }
 
+    /// An `oklch()` line after a hex line in one rule is not a fallback: a
+    /// custom property keeps the last line even when the browser cannot read it.
     #[test]
-    fn primitive_ramps_keep_hex_then_oklch() {
-        for ramp in fixed_ramps() {
-            for step in 1..=12 {
-                let name = format!("--rface-palette-{ramp}-{step}");
-                assert_hex_then_oklch(PRIMITIVE_CSS, &name);
-            }
+    fn every_browser_gets_a_readable_value() {
+        let blocks: Vec<&str> = PRIMITIVE_CSS.split("\n@supports ").collect();
+        let [fallback, modern, brand] = blocks[..] else {
+            panic!("expected one plain rule and two @supports rules");
+        };
+        assert!(modern.starts_with("(color: oklch(0 0 0)) {"));
+        assert!(brand.starts_with("(color: oklch(from red calc("));
+
+        assert!(!fallback.contains(": oklch("));
+        assert!(!modern.contains(": #") && !modern.contains("oklch(from"));
+        assert!(!brand.contains(": #"));
+        // Firefox 150 rejects trigonometry on a color channel.
+        assert!(!brand.contains(" cos("));
+
+        let source = "--rface-palette-brand-source";
+        let mut names = declared_names(fallback);
+        names.push(source.into());
+        names.sort();
+        let mut expected = expected_names();
+        expected.sort();
+        assert_eq!(names, expected);
+
+        for name in declared_names(modern) {
+            assert!(!name.contains("-brand-"), "{name} is in the wrong rule");
         }
-        assert_hex_then_oklch(PRIMITIVE_CSS, "--rface-palette-white");
-        assert_hex_then_oklch(PRIMITIVE_CSS, "--rface-palette-black");
+        for name in declared_names(brand) {
+            assert!(name.contains("-brand-"), "{name} is in the wrong rule");
+        }
     }
 
     #[test]
     fn primitive_hex_matches_oklch() {
-        for ramp in fixed_ramps() {
+        for ramp in RAMPS {
             for step in 1..=12 {
                 assert_hex_matches_oklch(&format!("--rface-palette-{ramp}-{step}"));
             }
@@ -157,11 +180,6 @@ mod tests {
         }
     }
 
-    /// Ramps with fixed values. The brand ramp is computed from its source.
-    fn fixed_ramps() -> impl Iterator<Item = &'static str> {
-        RAMPS.into_iter().filter(|ramp| *ramp != "brand")
-    }
-
     fn expected_names() -> Vec<String> {
         let mut names = Vec::new();
         for ramp in RAMPS {
@@ -200,18 +218,6 @@ mod tests {
         names
     }
 
-    fn assert_hex_then_oklch(css: &str, name: &str) {
-        let hex = format!("{name}: #");
-        let oklch = format!("{name}: oklch(");
-        let hex_at = css
-            .find(&hex)
-            .unwrap_or_else(|| panic!("{name} has no hex"));
-        let oklch_at = css
-            .find(&oklch)
-            .unwrap_or_else(|| panic!("{name} has no oklch"));
-        assert!(oklch_at > hex_at, "{name} oklch must follow hex");
-    }
-
     /// Brand step for a source color, read from the formula in the CSS.
     fn brand_oklch(step: u8, source: (f64, f64, f64)) -> (f64, f64, f64) {
         let name = format!("--rface-palette-brand-{step}");
@@ -226,8 +232,8 @@ mod tests {
 
         let (lightness, rest) = if let Some(body) = body.strip_prefix("calc(") {
             let (base, rest) = body.split_once(BRAND_SHIFT).expect("brand shift");
-            let bend = ((hue - 170.0).to_radians().cos() - 0.0872).max(0.0);
-            (base.parse::<f64>().unwrap() - chroma * 0.4 * bend, rest)
+            let bend = ((hue - 90.0) * (255.0 - hue)).max(0.0);
+            (base.parse::<f64>().unwrap() - chroma * 0.00005 * bend, rest)
         } else {
             let (base, rest) = body.split_once(' ').unwrap();
             (base.parse().unwrap(), rest)
@@ -255,9 +261,6 @@ mod tests {
     }
 
     fn hex_of(css: &str, name: &str) -> String {
-        if brand_step(name).is_some() {
-            return oklch_to_hex(oklch_of(css, name));
-        }
         let needle = format!("{name}: #");
         let start = css.find(&needle).unwrap_or_else(|| panic!("{name} hex")) + name.len() + 2;
         css[start..start + 7].to_string()
